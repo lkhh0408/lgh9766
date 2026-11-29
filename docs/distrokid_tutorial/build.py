@@ -128,10 +128,10 @@ S.append('<section><h2><span>12</span>계정 메뉴와 프로필</h2>' + img(36,
     ['나머지', '친구 추천·신용카드·영수증·커버 곡 라이선스는 그대로'],
 ], ('메뉴', '할 일')) + '<div class="two">' + img(37, '프로필 1') + img(38, '프로필 2') + '</div>' + table([
     ['이름', '<code>Open to Close</code>'],
-    ['소개 문구', 'Music for your day, from open to close 🎧 / Every playlist is a new trip with Haru (하루). / Playlists on YouTube: youtube.com/@OpentoClose_day'],
+    ['소개 문구', 'Music for your day, from open to close 🎧 / Every playlist is a new trip with Haru (하루). / Playlists on YouTube: youtube.com/@OpentoClose_music'],
     ['거주 도시', '비워 둠'],
     ['프로필 사진', '유튜브 채널 프로필과 같은 이미지 (<code>branding/profile_800.png</code>)'],
-    ['SNS', 'YouTube만 (<code>https://youtube.com/@OpentoClose_day</code>), 없는 계정 칸은 비움'],
+    ['SNS', 'YouTube만 (<code>https://youtube.com/@OpentoClose_music</code>), 없는 계정 칸은 비움'],
     ['좋아하는 장르', '팝, R&amp;B/소울, 댄스'],
     ['영향을 준 아티스트', '비워 둠'],
 ]) + '</section>')

@@ -1,6 +1,6 @@
 # Open to Close 작업 규칙
 
-YouTube 음악 채널 **Open to Close** (@OpentoClose_day) 작업 저장소예요. 사용자와는 한국어로 대화해요.
+YouTube 음악 채널 **Open to Close** (@OpentoClose_music) 작업 저장소예요. 사용자와는 한국어로 대화해요.
 
 ## 절대 규칙
 - **음질: 지지직거리는 소리, 잡음은 절대 안 돼요.**

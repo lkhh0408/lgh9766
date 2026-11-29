@@ -1,6 +1,6 @@
 # Open to Close
 
-하루의 시작과 끝을 음악으로. YouTube 음악 채널 [@OpentoClose_day](https://www.youtube.com/@OpentoClose_day) 작업 저장소예요.
+하루의 시작과 끝을 음악으로. YouTube 음악 채널 [@OpentoClose_music](https://www.youtube.com/@OpentoClose_music) 작업 저장소예요.
 
 | 폴더 | 내용 |
 |---|---|
