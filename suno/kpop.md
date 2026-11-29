@@ -13,6 +13,7 @@
 - **Style 공통 문구(새로)**: 맨 앞에 장르 → `K-pop girl group, polished idol production, punchy drums, crisp highs, minimal arrangement` → 보컬 → `singing in Korean with English hook`.
 - **곡 길이 (2026-11-29 다시 정함)**: 20곡으로 1시간을 넘기려면 **곡당 평균 3분 이상**이 필요해요(20 × 3분 = 60분). 목표는 **3:00~3:10**. 새 방향 테스트 곡(노래 32~34줄)이 2분 초반으로 나왔어요. 그래서 **120 BPM 이상은 노래 약 44~46줄, 105~115 BPM은 약 38~40줄, 100 BPM 미만은 약 32~34줄**로 써요. 늘릴 때는 Verse 2를 8줄로, Final Chorus를 8줄로 채우고, 짧은 포스트 코러스 훅(가사 2~4줄 반복)을 한 번 더 넣어요. 긴 악기 솔로나 대사로 늘리지는 않아요.
 - **(추가) 줄 수만으로는 안 늘어나요**: Crush on Me 46줄도 1:50~2:10이 나왔어요. 한국어 짧은 줄은 Suno가 빨리 불러 버려요. Style에서 `radio edit`, `minimal arrangement`, `short intro`, `song length under ...` 같은 **짧게 만드는 말을 빼고**, `full song structure`를 넣어요. 구간도 늘려요: 8마디 인트로, 포스트 코러스를 후렴마다(3번), 8마디 댄스 브레이크 1번, 4마디 아웃트로. 120 BPM 이상 곡은 노래 약 56~58줄. 그래도 짧으면 Suno Extend로 포스트 코러스와 마지막 후렴을 이어 붙여요.
+- **Suno 설정 (More Options)**: **Duration을 Custom으로 3:05 정도**(Auto면 짧게 나와요), **Vocal Gender는 Female**, Weirdness 30~40%, Style Influence 60~70%, Variety Normal, Max Mode는 비교해 보고 정해요.
 - **테스트 곡**은 곡 설명을 짧게(사운드, 콘셉트, 하루 씬, 쇼츠)만 쓰고, 번역표와 씬 큐 시트는 채택된 뒤에 만들어요.
 
 ## 0. 채널 배경 (요약)
