@@ -483,13 +483,16 @@
 | 3 | 어떡해 | 저지클럽 · 140 | 2:50 | ① | 후렴 먼저(인트로 연주 직후), 랩 브릿지 |
 | 4 | Swing By | 뉴잭스윙 · 108 | 3:05 | ⑤ | 댄스 브레이크, 마지막 후렴 두 번 |
 | 5 | Mood Ring | 아프로스윙 · 104 | 2:55 | ③ | 브릿지 뒤 후렴, 포스트로 페이드 |
-| 6 | 온도 (Degree) | 슬로우 90s R&B · 76 | 3:10 | ① | 점층형, 프리·포스트 없음(합창만) |
+| 6 | Not That Cold (원래 온도) | 미니멀 얼터너티브 R&B · 86 | 3:10 | ① | 짧은 프리 + 허밍 포스트, 기타만 남는 브릿지 |
 | 7 | Snow Angel | 브레이크비트 R&B · 136 | 3:00 | ③ | 허밍 합창으로 열고 닫기 |
 | 8 | Summer in December | 뭄바톤 팝 · 108 | 2:56 | ② | 벌스 2가 랩, 브릿지 노래 |
 | 9 | 또 봐 (See You Soon) | 모던 시티팝·보사 · 100 | 3:08 | ⑤ | 포스트 한 번, 마지막 두 줄 무반주 |
 
-- 핵심 라임: 8282(through·you), Same Place?(place·okay·space·face), 어떡해(way·say), Swing By(by·alright·while·tonight), Mood Ring(ring·everything·thing), 온도(degree·me), Snow Angel(snow·go·slow), Summer in December(December·weather·remember), 또 봐(soon·moon)
+- 핵심 라임: 8282(through·you), Same Place?(place·okay·space·face), 어떡해(way·say), Swing By(by·alright·while·tonight), Mood Ring(ring·everything·thing), Not That Cold(cold·know), Snow Angel(snow·go·slow), Summer in December(December·weather·remember), 또 봐(soon·moon)
 - 새 곡 핵심 표현: Same Place?("창가 자리 두 번째", "일주일째 그래 / 이젠 우연이라 하기엔 너무 정확해", "\"자주 오시네요\" 한마디에", "내일은 옆자리에 앉아도 될까"), Mood Ring("엄마 서랍 속 오래된 반지", "네가 웃으면 분홍 / 멀어지면 파랑", "반지가 대신 말해 줘", "이미 다 분홍인데"), Summer in December("패딩은 벗어 들었어", "우린 반팔 기분", "뉴스에선 한파 특보", "계절은 우리가 정해", "1월이 와도 2월이 와도")
+
+- **온도 → Not That Cold (2026-11-30 사용자: "너무 올드 발라드 느낌, 가사가 오글거림, 담백하게")**: 스트링·전자 피아노·핑거 스냅의 90s 슬로우잼을 빼고 뮤트 기타·부드러운 패드·가벼운 808의 요즘 미니멀 R&B로. "삼십육 점 오", "겨울이 녹아", "누가 먼저 데워진 걸까" 같은 비유를 다 빼고 그냥 있었던 일만 씀. 핵심 표현: "올겨울 제일 추운 날", "공원 앞 의자에 / 둘이 말없이 앉아", "별 얘기는 안 했어 / 그래도 괜찮았어", "Not that cold, not that cold / 네 옆이라 그래", "이게 진짜 겨울 맞아? / I don't know", "조금 더 있다 가", "너는 코가 빨개지고 / 나는 말이 줄어", "누가 먼저 가자 할지 / 서로 눈치만 봐", "내일도 추우면 / 여기서 보자"
+- **교훈**: 슬로우 곡은 '90s R&B, strings, electric piano'를 쓰면 올드 발라드로 나와요. 요즘 소리(muted guitar, soft pad, light 808, close-mic)로 적고, 비유보다 있었던 일을 담백하게.
 
 ### PL05 이전 테스트 곡 (편성 아님, 표현 중복 방지용)
 - **입김 (Hello, Breath)** · 이지리스닝 신스팝 · 102: "말보다 먼저 입김이 널 불러", "겨울은 거짓말을 못 해", 7시 40분 정류장, 목도리를 끝까지 끌어올림, 초록불 "셋, 둘, 하나", 손난로 하나에 주머니 두 개, 장갑 한 짝, 김 서린 창에 이니셜 쓰고 소매로 지우기, "봄이 오면 입김도 사라질 텐데 / 내 목소리로", "하, 하, Hello", "들켰다"
