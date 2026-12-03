@@ -447,6 +447,10 @@
 - 소품 없음(꿈 이미지로만). 천장(팝 Glow-in-the-Dark Stars), 그림자(Take Your Time)는 겹쳐서 뺌.
 - 씬: 겨울밤 꿈속 도시(눈이 위로 떨어지고 바다 위에 뜬 거리) · 걷기
 
+### ✅ PL05 최종 20곡 (2026-12-03 사용자 확정, 영상 순서 = 파일 번호)
+81 Slow mo · 82 Crush on Me · 83 급행 (Express) · 84 Blue Hour · 85 Take Your Time · 86 Off Beat · 87 Two of Everything · 88 모르는 척 (Play Dumb) · 89 Morning Person · 90 Unbothered · 91 TMI · 92 8282 · 93 Same Place · 94 어떡해 (Oh No) · 95 Swing By · 96 Mood Ring · 97 Not That Cold · 98 아무거나 (Whatever) · 99 New Address · 100 Arrivals
+- 메모: Swing By 2절의 "영화는 아무거나"가 98 아무거나와 단어가 겹쳐요(이미 녹음된 곡이라 그대로 둠).
+
 ### PL05 마지막 9곡: 정규 앨범 프로듀싱 (2026-11-30)
 사용자: "11곡 만들었고 9곡 남음. 정규 앨범 9곡을 프로듀싱한다고 생각하고 최고의 9곡, 곡 길이도 디테일하게." 미니멀 Y2K R&B·클럽 사운드, 힘 뺀 보컬, 짧은 반복 훅. Suno Style에는 가수 이름을 넣지 않아요.
 길이 계산: 앞 11곡을 3:05로 잡으면 33:55. 9곡 합 27:04 + 곡 사이 1.5초 × 19 → 약 61:27(1시간 넘김).
