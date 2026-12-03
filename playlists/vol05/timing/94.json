@@ -304,21 +304,24 @@
   "section": "Final Chorus: same soft energy, full beat",
   "start": 124.28,
   "end": 127.28,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "You're coming my way, my way",
   "section": "Final Chorus: same soft energy, full beat",
   "start": 124.75,
   "end": 127.75,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Act cool, act cool",
   "section": "Final Chorus: same soft energy, full beat",
   "start": 125.22,
   "end": 128.22,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "What do I say, what do I say",
@@ -331,7 +334,8 @@
   "section": "Final Chorus: same soft energy, full beat",
   "start": 131.56,
   "end": 134.56,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "내 목소리가 작아져",
@@ -344,7 +348,8 @@
   "section": "Final Chorus: same soft energy, full beat",
   "start": 135.45,
   "end": 138.45,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "What do I say, what do I say",

@@ -40,7 +40,8 @@
   "section": "Chorus - group unison hook, laid-back",
   "start": 42.18,
   "end": 45.18,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "너만 오면 다 느려져",
@@ -53,7 +54,8 @@
   "section": "Chorus - group unison hook, laid-back",
   "start": 48.41,
   "end": 51.41,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "한 장면도 안 놓칠래",
@@ -64,93 +66,86 @@
  {
   "line": "네가 웃을 때 이 초면",
   "section": "Verse 2 - cool low-tone female vocal, half-spoken",
-  "start": 59.27,
-  "end": 62.27,
-  "estimated": true
+  "start": 74.7,
+  "end": 76.42
  },
  {
   "line": "나한텐 거의 십 분이야",
   "section": "Verse 2 - cool low-tone female vocal, half-spoken",
-  "start": 63.99,
-  "end": 66.99,
-  "estimated": true
+  "start": 78.9,
+  "end": 80.3
  },
  {
   "line": "머리 넘기는 손끝까지",
   "section": "Verse 2 - cool low-tone female vocal, half-spoken",
-  "start": 68.72,
-  "end": 71.72,
-  "estimated": true
+  "start": 80.75,
+  "end": 84.0
  },
  {
   "line": "다 기억해 둘 거야",
   "section": "Verse 2 - cool low-tone female vocal, half-spoken",
-  "start": 73.45,
-  "end": 76.45,
-  "estimated": true
+  "start": 84.0,
+  "end": 87.34
  },
  {
   "line": "세상은 느린데 나만",
   "section": "Pre-Chorus - soft head voice",
-  "start": 78.18,
-  "end": 81.18,
-  "estimated": true
+  "start": 87.34,
+  "end": 90.64
  },
  {
   "line": "빨리 감기 중이야",
   "section": "Pre-Chorus - soft head voice",
-  "start": 82.9,
-  "end": 85.9,
-  "estimated": true
+  "start": 90.64,
+  "end": 94.82
  },
  {
   "line": "Slow mo, slow mo",
   "section": "Chorus - group unison hook",
   "start": 87.63,
   "end": 90.63,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "너만 오면 다 느려져",
   "section": "Chorus - group unison hook",
-  "start": 92.36,
-  "end": 95.36,
-  "estimated": true
+  "start": 96.98,
+  "end": 100.72
  },
  {
   "line": "Slow mo, slow mo",
   "section": "Chorus - group unison hook",
   "start": 97.08,
   "end": 100.08,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "한 장면도 안 놓칠래",
   "section": "Chorus - group unison hook",
-  "start": 101.81,
-  "end": 104.81,
-  "estimated": true
+  "start": 104.81,
+  "end": 106.24
  },
  {
   "line": "Rewind, rewind 한 번만 더",
   "section": "Chorus - group unison hook",
-  "start": 106.54,
-  "end": 109.54,
-  "estimated": true
+  "start": 109.48,
+  "end": 111.04
  },
  {
   "line": "방금 그 웃음 다시 틀어 줘",
   "section": "Chorus - group unison hook",
-  "start": 111.27,
-  "end": 114.27,
-  "estimated": true
+  "start": 111.86,
+  "end": 114.58
  },
  {
   "line": "Slow mo, slow mo",
   "section": "Chorus - group unison hook",
   "start": 115.99,
   "end": 118.99,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "오늘 하루 이대로 멈춰 줘",
@@ -175,7 +170,8 @@
   "section": "Bridge - beat stops, breathy, almost a whisper",
   "start": 135.08,
   "end": 138.08,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Slow mo, slow mo",

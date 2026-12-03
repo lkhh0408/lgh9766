@@ -190,7 +190,8 @@
   "section": "Post-Chorus - group chant, rolling bass",
   "start": 103.42,
   "end": 106.42,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "No stop, no stop",

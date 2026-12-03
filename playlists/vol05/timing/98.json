@@ -220,7 +220,8 @@
   "section": "Chorus: soft effortless group vocals, gentle harmonies",
   "start": 95.83,
   "end": 98.83,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "아무거나 좋아",

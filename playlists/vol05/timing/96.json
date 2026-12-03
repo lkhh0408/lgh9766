@@ -64,7 +64,8 @@
   "section": "Chorus: soft effortless group vocals, gentle harmonies",
   "start": 28.81,
   "end": 31.81,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Tells you everything, everything",
@@ -89,7 +90,8 @@
   "section": "Chorus: soft effortless group vocals, gentle harmonies",
   "start": 37.69,
   "end": 40.69,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "네가 웃으면 분홍",
@@ -108,7 +110,8 @@
   "section": "Chorus: soft effortless group vocals, gentle harmonies",
   "start": 44.66,
   "end": 47.66,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Ooh, look at my hand",
@@ -259,7 +262,8 @@
   "section": "Final Chorus: same soft energy, full groove",
   "start": 120.79,
   "end": 123.79,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Tells you everything, everything",
@@ -284,7 +288,8 @@
   "section": "Final Chorus: same soft energy, full groove",
   "start": 129.91,
   "end": 132.91,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "네가 웃으면 분홍",
@@ -303,7 +308,8 @@
   "section": "Final Chorus: same soft energy, full groove",
   "start": 136.99,
   "end": 139.99,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Ooh, look at my hand",

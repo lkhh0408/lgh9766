@@ -4,14 +4,16 @@
   "section": "Intro: solo vocal, no beat, then disco groove kicks in",
   "start": 2.46,
   "end": 5.46,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "원래 알람은 다섯 번 미뤄",
   "section": "Verse 1: warm conversational mid voice",
   "start": 4.92,
   "end": 7.92,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "이불 밖은 영하라서 패스",
@@ -36,14 +38,16 @@
   "section": "Pre-Chorus: light rising voice",
   "start": 17.18,
   "end": 20.18,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Seven a.m., I'm already out",
   "section": "Pre-Chorus: light rising voice",
   "start": 23.57,
   "end": 26.57,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Morning, morning person",

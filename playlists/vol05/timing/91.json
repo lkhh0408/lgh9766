@@ -34,7 +34,8 @@
   "section": "Pre-Chorus: breathy low voice, beat filters down",
   "start": 30.26,
   "end": 33.26,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "T-M-I, T-M-I",

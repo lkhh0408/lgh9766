@@ -4,21 +4,24 @@
   "section": "Verse 1: warm voice and light clear voice alternating every two lines",
   "start": 8.06,
   "end": 11.06,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "창문엔 눈이 쌓여 가",
   "section": "Verse 1: warm voice and light clear voice alternating every two lines",
   "start": 16.11,
   "end": 19.11,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "약속은 없어도 돼",
   "section": "Verse 1: warm voice and light clear voice alternating every two lines",
   "start": 24.16,
   "end": 27.16,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "지나가는 길이면 돼",
@@ -31,14 +34,16 @@
   "section": "Verse 1: warm voice and light clear voice alternating every two lines",
   "start": 32.75,
   "end": 35.75,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "노란 대문 집",
   "section": "Verse 1: warm voice and light clear voice alternating every two lines",
   "start": 32.85,
   "end": 35.85,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "초인종은 안 눌러도 돼",
@@ -225,7 +230,8 @@
   "section": "Chorus: soft effortless group vocals, gentle harmonies",
   "start": 115.82,
   "end": 118.82,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Swing by tonight",
@@ -274,7 +280,8 @@
   "section": "Final Chorus: same soft energy, sung twice",
   "start": 141.02,
   "end": 144.02,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Come inside, it's alright",

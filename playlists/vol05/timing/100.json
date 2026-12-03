@@ -52,14 +52,16 @@
   "section": "Pre-Chorus: light rising melody",
   "start": 30.35,
   "end": 33.35,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "숨 한 번 고르고",
   "section": "Pre-Chorus: light rising melody",
   "start": 32.87,
   "end": 35.87,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "Every door, every door",
@@ -162,7 +164,8 @@
   "section": "Pre-Chorus: light rising melody",
   "start": 79.81,
   "end": 82.81,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "숨 한 번 고르고",

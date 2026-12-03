@@ -208,7 +208,8 @@
   "section": "Post-Chorus: sung melodic hook",
   "start": 108.94,
   "end": 111.94,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "기다리는 게 좋아져",
@@ -221,7 +222,8 @@
   "section": "Post-Chorus: sung melodic hook",
   "start": 112.64,
   "end": 115.64,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "오늘보다 내일 더",
@@ -306,7 +308,8 @@
   "section": "Final Post-Chorus: sung, fades out with the beat",
   "start": 155.61,
   "end": 158.61,
-  "estimated": true
+  "estimated": true,
+  "skip": true
  },
  {
   "line": "오늘보다 내일 더",
