@@ -26,7 +26,7 @@ ap.add_argument('-o', '--out', default='output.mp4', help='output video path')
 ap.add_argument('--gap', type=float, default=1.5, help='seconds of silence between songs')
 ap.add_argument('--seed', type=int, default=21, help='scenery seed (change it for a different walk)')
 ap.add_argument('--outfit', default='signature', help='mascot outfit from studio/character.py OUTFITS')
-ap.add_argument('--world', default='street', choices=['street', 'river', 'seaside', 'xmas'], help='scenery world: street (VOL.01), river (VOL.02 riverside park), seaside (VOL.03: bike, open car, walk) or xmas (VOL.04: six Christmas neighbourhoods and rides)')
+ap.add_argument('--world', default='street', choices=['street', 'river', 'seaside', 'xmas', 'diary'], help='scenery world: street (VOL.01), river (VOL.02 riverside park), seaside (VOL.03: bike, open car, walk) or xmas (VOL.04: six Christmas neighbourhoods and rides)')
 ap.add_argument('--bar', default='card', choices=['bottom', 'card', 'card_notime'], help='progress bar: full width at the bottom, or a short line under the track card')
 ap.add_argument('--stills', help='comma-separated times in seconds: save PNG stills instead of rendering the video')
 ap.add_argument('--start', type=float, default=0.0, help='start the video at this many seconds (for a short check clip)')
@@ -783,7 +783,8 @@ BAR_X, BAR_Y, BAR_W = 96, 1000, W - 192
 barfill = gradbar(BAR_W, 6)
 def card(num, title, col):
     c = Image.new('RGBA', (W, 140), (0, 0, 0, 0)); cd = ImageDraw.Draw(c)
-    cd.text((96, 0), f"TRACK {num}", font=F_SM, fill=col + (210,)); cd.text((96, 36), title, font=F_BIG, fill=col + (255,))
+    fb = ImageFont.truetype(os.path.join(ASSETS, 'fonts', 'NanumSquareRoundB.ttf'), 50) if re.search('[가-힣]', title) else F_BIG
+    cd.text((96, 0), f"TRACK {num}", font=F_SM, fill=col + (210,)); cd.text((96, 36 + (6 if fb is not F_BIG else 0)), title, font=fb, fill=col + (255,))
     return c
 cards_d = [card(n, ti, (43, 37, 65)) for n, ti in TRACKS]; cards_l = [card(n, ti, (255, 255, 255)) for n, ti in TRACKS]
 fmt = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
@@ -833,6 +834,9 @@ def draw_captions(frame, t, dark_ui):
     col = (43, 37, 65) if dark_ui else (255, 255, 255)
     sh = (255, 255, 255) if dark_ui else (20, 18, 40)
     rx = W - 96
+    if re.search('[가-힣]', en):   # K-pop: Korean lyric on top, English translation below
+        fe2 = ImageFont.truetype(F_KO, fe.size); fk2 = ImageFont.truetype(os.path.join(ASSETS, 'fonts', 'Outfit-500.ttf'), fk.size)
+        fe, fk = fe2, fk2
     rows = [(en, fe, 924 if ko else 950), (ko, fk, 968)] if ko else [(en, fe, 950)]
     for txt, f_, y in rows:
         for dx, dy in ((0, 2), (2, 0), (-2, 0), (0, -2)):
@@ -881,6 +885,9 @@ if args.world == 'seaside':
 elif args.world == 'xmas':
     import xmas_world
     RIDE = xmas_world.XRide(starts, ends, TOTAL, FPS, SB['segments'])
+elif args.world == 'diary':
+    import diary
+    RIDE = diary.DRide(starts, ends, TOTAL, FPS, os.path.join(os.path.dirname(scenes_path), 'timing'), [ti for _, ti in TRACKS])
 scroll = phase = 0.0
 for fi in range(nframes):
     t = fi / FPS

@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument('songs'); ap.add_argument('lyrics')
 ap.add_argument('-o', '--out', required=True, help='folder for the timing JSON files')
 ap.add_argument('--model', default='medium.en', help='faster-whisper model name or local path')
+ap.add_argument('--lang', help='sung language, e.g. ko for the K-pop volumes (uses the multilingual "medium" model; Korean is matched syllable by syllable)')
 args = ap.parse_args()
 
 def numbered(folder, exts):
@@ -26,7 +27,15 @@ def numbered(folder, exts):
         if m: found[int(m.group(1))] = os.path.join(folder, f)
     return found
 
-def norm(w): return re.sub(r"[^a-z0-9]", '', w.lower().replace('’', "'").replace("in'", 'ing'))
+def norm(w): return re.sub(r"[^a-z0-9가-힣]", '', w.lower().replace('’', "'").replace("in'", 'ing'))
+def units(text):
+    """matching units: English words whole, Korean split into syllables (recognised spacing never matches the lyrics')"""
+    out = []
+    for w in text.split():
+        w = norm(w)
+        if not w: continue
+        out += list(w) if re.search('[가-힣]', w) else [w]
+    return out
 
 def parse_lyrics(path):
     lines, section = [], ''
@@ -43,16 +52,22 @@ def load_audio(path):
     return np.frombuffer(raw, np.float32)
 
 from faster_whisper import WhisperModel
+if args.lang and args.model == 'medium.en': args.model = 'medium'
 model = WhisperModel(args.model, device='cpu', compute_type='int8')
 songs, lyrics = numbered(args.songs, 'mp3|wav|m4a|flac'), numbered(args.lyrics, 'txt')
 os.makedirs(args.out, exist_ok=True)
 
 for n in sorted(songs):
     if n not in lyrics: print(f'{n}: no lyrics, skipped'); continue
-    segs, _ = model.transcribe(load_audio(songs[n]), word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-    heard = [(w.start, w.end, norm(w.word)) for s in segs for w in s.words if norm(w.word)]
+    segs, _ = model.transcribe(load_audio(songs[n]), word_timestamps=True, beam_size=5, condition_on_previous_text=False, language=args.lang)
+    heard = []
+    for s in segs:
+        for w in s.words:
+            us = units(w.word)
+            for k, u_ in enumerate(us):   # spread a word's time over its syllables
+                a_ = w.start + (w.end - w.start) * k / len(us); heard.append((a_, a_ + (w.end - w.start) / len(us), u_))
     lines = parse_lyrics(lyrics[n])
-    lyr = [(li, norm(w)) for li, l in enumerate(lines) for w in l['line'].split() if norm(w)]
+    lyr = [(li, u_) for li, l in enumerate(lines) for u_ in units(l['line'])]
     sm = difflib.SequenceMatcher(None, [w for _, w in lyr], [w for _, _, w in heard], autojunk=False)
     t_of = {}
     for a, b, size in sm.get_matching_blocks():
