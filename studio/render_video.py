@@ -858,7 +858,7 @@ def draw_nametag(frame, t, ba, bob):
     if ta > 0:
         sc = .6 + .4 * _ease(ta * 1.2); side = _ease(min(1, ba * 1.5))
         ft = ImageFont.truetype(os.path.join(ASSETS, 'fonts', 'Outfit-800.ttf'), int(30 * sc)); w = d.textlength('HARU', font=ft)
-        cx, cy = CX + 6 - 70 * side, 484 - bob + TAG_DY
+        cx, cy = CX + 6 - 70 * side + getattr(RIDE, 'tag_dx', 0), 484 - bob + TAG_DY
         d.rounded_rectangle((cx - w / 2 - 16 * sc, cy - 22 * sc, cx + w / 2 + 16 * sc, cy + 22 * sc), int(22 * sc),
                             fill=(255, 255, 255, int(255 * ta)), outline=L + (int(255 * ta),), width=3)
         d.text((cx - w / 2, cy - 19 * sc), 'HARU', font=ft, fill=L + (int(255 * ta),))

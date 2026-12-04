@@ -330,63 +330,6 @@ def tower(c, x, base, s=1.0, lit=0.0):
     line(c, [(x, base - 360 * s), (x, base - 470 * s)], 6)
     if lit: glow(c, x, base - 330 * s, 110 * s, (1, .8, .9), .5 * lit); c.arc(x, base - 470 * s, 6, 0, 6.3); c.set_source_rgb(1, .4, .5); c.fill()
 
-def s84(c, k):   # Blue Hour: rooftop at blue hour, then the cable car up the hill
-    sw = .48; u = k.u; blue = sm(u / .45)
-    night = .55 * blue
-    def roof(c):
-        vgrad(c, 0, 900, (mix('#F7B8A8', '#3F4FA8', blue), mix('#FAD6C8', '#7C88D6', blue), mix('#FFE9D6', '#B7B4E8', blue)))
-        skyline(c, 0, 0, 760, (mix('#E0C8D8', '#5E6AB4', blue), mix('#D8D0EA', '#6A72BC', blue)), lit=sm((u - .15) / .25), seed=84, hmin=120, hmax=300)
-        tower(c, 1520, 760, 1.0, sm((u - .2) / .2))
-        c.rectangle(0, 760, W, 320); c.set_source_rgb(*mix('#E9E2EE', '#8E8FC4', blue)); c.fill(); line(c, [(0, 760), (W, 760)], 4)
-        hy = haru_walk(c, 820, 880, k.t, k.o, walk=0.0, g=k.g, s=1.05)
-        line(c, [(0, 800), (W, 800)], 8, '#F4F0FA'); line(c, [(0, 800), (W, 800)], 3)
-        for x in range(20, W, 90): line(c, [(x, 800), (x, 900)], 6, '#F4F0FA')
-        line(c, [(0, 900), (W, 900)], 8, '#F4F0FA')
-        string_lights(c, 0, W, 120, 60, k.t, n=16, lit=sm((u - .1) / .2))
-        return hy
-    def cable(c):
-        rise = max(0, k.ts - sw * k.dur) * 22
-        vgrad(c, 0, H, ('#2E3A86', '#5E6CC4', '#A99BE0'))
-        for j in range(60):
-            r_ = random.Random(j); c.arc(r_.uniform(0, W), r_.uniform(0, 500), r_.uniform(1, 2.4), 0, 6.3); c.set_source_rgba(1, 1, 1, .5 + .4 * math.sin(k.t + j)); c.fill()
-        c.save(); c.translate(-rise * .9, rise * .5)
-        skyline(c, 0, 0, 1180, ('#3B4791', '#45509C', '#353F86'), lit=1.0, seed=85, hmin=100, hmax=260)
-        tower(c, 2100, 1100, 1.4, 1.0)
-        c.restore()
-        line(c, [(-100, 760), (W + 100, -60)], 4, '#E6E6F2')
-        c.save(); c.translate(820, 470); c.rotate(.03 * math.sin(k.t * 1.3))
-        line(c, [(0, -150), (0, -60)], 6)
-        box(c, -170, -60, 340, 300, '#FFD9E4', 5, 34)
-        rr(c, -140, -30, 280, 150, 18); c.set_source_rgb(*hx('#2C3576')); c.fill()
-        c.restore()
-        c.save(); rr(c, 820 - 140, 440, 280, 150, 18); c.clip()
-        hy = haru_pose(c, (sit_x(1.0), 590 + 50), k.t, k.o, SIT_FEET, LAP, 1.0, k.g)
-        c.restore()
-        c.save(); c.translate(820, 470); rr(c, -140, -30, 280, 150, 18); c.set_line_width(5); c.set_source_rgb(*L); c.stroke(); c.restore()
-        return hy
-    if u < sw - .02: hy = roof(c)
-    elif u > sw + .02: hy = cable(c); night = .7
-    else:
-        a = (u - (sw - .02)) / .04
-        hy0 = roof(c); c.push_group(); hy1 = cable(c); c.pop_group_to_source(); c.paint_with_alpha(a); hy = hy0 + (hy1 - hy0) * a; night = .7 * a + night * (1 - a)
-    floaters(c, k.t, HX, hy - 50, k.cha * .7, 'sparkle', 5, 240)
-    return hy, night
-
-def s85(c, k):   # Take Your Time: Haru is the one running late, flowers in hand, through a brick neighbourhood at night
-    pos = 140 * travel(k.ts, k.dur); mv = move_amount(k.ts, k.dur)
-    vgrad(c, 0, 860, ('#232A5C', '#4A3F7E', '#8C6FA8'))
-    for j in range(80):
-        r_ = random.Random(j); c.arc(r_.uniform(0, W), r_.uniform(0, 400), r_.uniform(1, 2.2), 0, 6.3); c.set_source_rgba(1, 1, 1, .5 + .4 * math.sin(k.t + j)); c.fill()
-    skyline(c, pos, .2, 700, ('#3B3870', '#463F7C'), lit=1.0, seed=851, hmin=200, hmax=380)
-    skyline(c, pos, .6, 860, ('#C98A7A', '#B87A6E', '#D49A86'), lit=1.0, seed=852, hmin=230, hmax=330, wmin=200, wmax=300)
-    for j in range(5):
-        x = (j * 620 - pos * .6) % 3100 - 300; string_lights(c, x, x + 520, 560, 50, k.t, n=10)
-    ground(c, 860, '#5C4F7A', pos, dcol='#8C7FB0')
-    bokeh(c, k.t, 22, seed=85, scroll=pos, f=.3, a=.3)
-    hy = haru_walk(c, 820, 880, k.t, k.o, walk=mv, phase=2 * math.pi * .85 * pos / 140, g=k.g)
-    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 220)
-    return hy, .85
-
 def taxi(c, x, gy, t, k, fog):
     """side view of a cream-and-peach taxi with Haru in the back seat; returns head y"""
     bnc = 1.5 * math.sin(t * 9)
@@ -465,60 +408,6 @@ def mini_head(c, x, y, t, o, tilt, s=.55, ears=False):
         for dx in (-18, 12): c.save(); c.translate(dx, -50); c.rotate(dx * .01); rr(c, -9, -50, 18, 54, 9); shp(c, '#FFFFFF', 3); rr(c, -4, -42, 8, 38, 4); c.set_source_rgb(*hx('#FFB3CF')); c.fill(); c.restore()
     c.restore()
 
-def s88(c, k):   # 모르는 척 (Play Dumb): a four-cut photo booth, a different pose every flash
-    every = 7.0; n = int(max(0, k.ts) // every); ph = (max(0, k.ts) % every) / every
-    vgrad(c, 0, H, ('#FFE8F0', '#FFD3E2'))
-    for j in range(14): box(c, j * 140 - 20, 0, 70, H, '#FFDDE8', 0)
-    c.rectangle(0, 0, 330, H); c.set_source_rgb(*hx('#F7A8C4')); c.fill()
-    for j in range(7): line(c, [(30 + j * 46, 0), (30 + j * 46 + 10 * math.sin(k.t + j), H)], 3, '#E58AAE')
-    line(c, [(330, 0), (330, H)], 5)
-    glow(c, 1450, 420, 300, (1, 1, 1), .5); c.arc(1450, 420, 160, 0, 6.3); c.set_line_width(26); c.set_source_rgb(1, .98, 1); c.stroke()
-    c.arc(1450, 420, 160, 0, 6.3); c.set_line_width(4); c.set_source_rgb(*L); c.stroke()
-    box(c, 1370, 340, 160, 160, '#2B2541', 4, 20); c.arc(1450, 420, 46, 0, 6.3); shp(c, '#5B6FA8', 4)
-    cd = 3 - int(ph * 4) if ph < .75 else 0
-    if cd > 0 and k.ts > 0: text(c, str(cd), 1450, 640, 80, '#FF7AA8', center=True)
-    box(c, 620, 780, 420, 300, '#E5D4FF', 4, 10)
-    pose_k = n % 4; tilt = (-.12, .1, 0, -.05)[pose_k]
-    hy = haru_pose(c, (sit_x(1.3), 790), k.t, k.o, ((34, 84), (52, 86)), (((20, -60), (44, -8)), ((36, -10), (60, -90)), ((34, -10), (44, -6)), ((-10, -80), (60, -84)))[pose_k] if not k.g.get('reach') else LAP, 1.3, k.g, lean=tilt * .5)
-    if pose_k in (1, 3):
-        hyy = hy; mini = None
-        for dx in (-22, 14):
-            c.save(); c.translate(HX + dx * 1.3, hyy - 36 * 1.3); rr(c, -11, -64, 22, 66, 11); shp(c, '#FFFFFF', 3); rr(c, -5, -54, 10, 46, 5); c.set_source_rgb(*hx('#FFB3CF')); c.fill(); c.restore()
-    blush(c, hy, 1.3, .5)
-    box(c, 40, 120, 250, 760, '#FFFFFF', 4, 10)        # the photo strip fills up
-    for q in range(4):
-        fy = 140 + q * 180; box(c, 60, fy, 210, 165, '#FFE3EE' if q % 2 else '#E3EEFF', 3, 6)
-        if q < min(4, n + (1 if ph > .8 else 0)):
-            mini_head(c, 165, fy + 95, k.t, k.o, (-.12, .1, 0, -.05)[(n - (min(4, n + 1) - 1 - q)) % 4] if False else (-.12, .1, 0, -.05)[q], .62, ears=q in (1, 3))
-    text(c, 'HARU', 165, 868, 26, '#FF7AA8', center=True)
-    if k.ts > 0 and .75 < ph < .9:
-        c.set_source_rgba(1, 1, 1, .85 * (1 - (ph - .75) / .15)); c.paint()
-    floaters(c, k.t, HX, hy - 60, k.cha, 'heart', 6, 260)
-    return hy, 0.0
-
-def s89(c, k):   # Morning Person: running to the stop before sunrise, then the morning bus
-    sw = .5; u = k.u; sun = sm(u / .6)
-    pos = 300 * travel(k.ts, k.dur)
-    vgrad(c, 0, 860, (mix('#2B2F6E', '#9FD0FF', sun), mix('#7A64A8', '#FFE3C8', sun), mix('#E8A0A8', '#FFF3D6', sun)))
-    gl = sm((u - .2) / .4); glow(c, 1500, 760 - 400 * gl, 300, (1, .85, .6), .6 * gl); c.arc(1500, 760 - 400 * gl, 60, 0, 6.3); c.set_source_rgba(1, .9, .6, gl); c.fill()
-    skyline(c, pos, .25, 760, (mix('#4A4A86', '#C9D6EE', sun), mix('#5A4E8E', '#E2D6EE', sun)), lit=1 - sun, seed=89, hmin=120, hmax=300)
-    period = 900
-    for j in range(-1, 4):
-        x0 = j * period - (pos * .9) % period
-        building(c, x0 + 60, 860, 280, 250, mix('#8E86B8', '#FFE3D3', sun), lit=1 - sun, seed=j, roof=mix('#6E64A0', '#E9A9A0', sun))
-        building(c, x0 + 420, 860, 300, 300, mix('#7E8EB8', '#E3EEFF', sun), lit=1 - sun, seed=j + 3, roof=mix('#5E6EA0', '#9DB8F5', sun))
-        lamp(c, x0 + 360, 860, 1 - sun)
-    ground(c, 860, mix('#6E6A92', '#F3E9F7', sun), pos * .9, dcol='#FFFFFF')
-    mob.O = ch.OUTFITS[k.o]
-    if u < sw:
-        c.save(); c.translate(820, 880); mob.run(c, k.t, ch.OUTFITS[k.o], L); c.restore()
-        hy = 880 - 86 - 116 - 9 * abs(math.cos(k.t * 2 * math.pi * 1.45))
-    else:
-        c.save(); c.translate(820 - 6, 900); mob.bus(c, k.t, ch.OUTFITS[k.o], L); c.restore()
-        hy = 900 - 102 - 116
-    floaters(c, k.t, HX, hy - 40, k.cha, 'sparkle', 5, 240)
-    return hy, .6 * (1 - sun)
-
 def s90(c, k):   # Unbothered: a slow runway walk down a neon street at night, camera flashes in the chorus
     pos = 95 * travel(k.ts, k.dur); mv = move_amount(k.ts, k.dur)
     vgrad(c, 0, 860, ('#141838', '#2A2458', '#4A2E6E'))
@@ -553,53 +442,6 @@ def ferris(c, cx, cy, Rw, t, ang, lit=1.0):
         if lit: glow(c, px, py, 26, ('#FFB3CF', '#FFE6A8', '#BFE3FF')[j % 3], .7)
     c.arc(cx, cy, 30, 0, 6.3); shp(c, '#FFD36E', 4)
 
-def s91(c, k):   # TMI: bumper cars, then the dreamy part two on the Ferris wheel at night
-    p2 = k.sec.get('Part Two', .62 * k.dur); x2 = k.ts >= p2 - .6
-    def bumper(c):
-        vgrad(c, 0, H, ('#FFE3EE', '#E5D4FF'))
-        for j in range(10): line(c, [(j * 200, 0), (j * 200 + 100, 380)], 3, '#D7C2F5')
-        string_lights(c, 0, W, 60, 80, k.t, n=20); string_lights(c, 0, W, 200, 60, k.t, n=20)
-        c.rectangle(0, 620, W, 460); c.set_source_rgb(*hx('#CFC2EA')); c.fill(); line(c, [(0, 620), (W, 620)], 4)
-        for j in range(12):
-            for q in range(4):
-                if (j + q) % 2: c.rectangle(j * 170 - 40 + q * 20, 640 + q * 110, 170, 110); c.set_source_rgba(1, 1, 1, .25); c.fill()
-        for j, (col, lk) in enumerate((('#7FD3F7', LOOKS[0]), ('#FFD36E', LOOKS[3]), ('#B9E4C9', LOOKS[5]))):
-            bx = 300 + j * 640 + 160 * math.sin(k.t * .7 + j * 2); by = 760 + 60 * math.sin(k.t * .9 + j)
-            if abs(bx - 820) < 220: bx += 440
-            npc(c, bx - 10, by + 10, k.t, lk, 'sit', face=-1 if j % 2 else 1, s=.8)
-            box(c, bx - 110, by - 20, 220, 80, col, 4, 36); box(c, bx - 120, by + 40, 240, 26, '#2B2541', 3, 13)
-        jx = 16 * math.sin(k.t * 2.3); jy = 6 * math.sin(k.t * 5)
-        hy = haru_pose(c, (sit_x(1.0) + jx, 760 + jy), k.t, k.o, SIT_FEET, ((44, -24), (60, -30)), 1.0, k.g)
-        box(c, 820 - 130 + jx, 760 + jy, 260, 90, '#FF9EC4', 4, 40); box(c, 820 - 140 + jx, 830 + jy, 280, 30, '#2B2541', 3, 15)
-        line(c, [(820 - 90 + jx, 760 + jy), (820 - 90 + jx, 560 + jy)], 4); glow(c, 820 - 90 + jx, 560 + jy, 30, (1, 1, .7), .6 + .4 * math.sin(k.t * 20))
-        return hy
-    def wheel(c):
-        vgrad(c, 0, H, ('#1E2058', '#4A3C8E', '#B08AD0'))
-        for j in range(90):
-            r_ = random.Random(j); c.arc(r_.uniform(0, W), r_.uniform(0, 700), r_.uniform(1, 2.4), 0, 6.3); c.set_source_rgba(1, 1, 1, .5 + .4 * math.sin(k.t + j)); c.fill()
-        ang = -1.25 - .015 * (k.ts - p2)
-        Rw = 560; cx, cy = 820 - Rw * math.cos(ang), 560 - Rw * math.sin(ang)
-        skyline(c, 0, 0, 1080 + 60 * math.sin(ang), ('#2E2C6E', '#3A3480'), lit=1.0, seed=91, hmin=80, hmax=220)
-        ferris(c, cx, cy, Rw, k.t, ang)
-        for j in range(1, 12):
-            a = ang + j * math.pi / 6; px, py = cx + Rw * math.cos(a), cy + Rw * math.sin(a)
-            line(c, [(px, py), (px, py + 40)], 3); box(c, px - 40, py + 40, 80, 70, ('#FFB3CF', '#FFE6A8', '#BFE3FF')[j % 3], 3, 16)
-        line(c, [(820, 560), (820, 610)], 5)
-        box(c, 820 - 160, 610, 320, 260, '#FFC2D6', 5, 40)
-        rr(c, 820 - 130, 640, 260, 140, 20); c.set_source_rgb(*hx('#2C2A6A')); c.fill()
-        c.save(); rr(c, 820 - 130, 640, 260, 140, 20); c.clip()
-        hy = haru_pose(c, (sit_x(1.0), 830), k.t, k.o, SIT_FEET, LAP, 1.0, k.g); c.restore()
-        rr(c, 820 - 130, 640, 260, 140, 20); c.set_line_width(5); c.set_source_rgb(*L); c.stroke()
-        snow(c, k.t, 60, .5, seed=9, a=.6)
-        return hy
-    if not x2: hy = bumper(c); night = 0.0
-    else:
-        a = sm((k.ts - (p2 - .6)) / 1.2)
-        hy0 = bumper(c) if a < 1 else 0
-        c.push_group(); hy1 = wheel(c); c.pop_group_to_source(); c.paint_with_alpha(a); hy = hy1 if a >= 1 else hy0 + (hy1 - hy0) * a; night = .8 * a
-    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 220, ('#7FE3C8', '#B07A4F', '#FFB3CF'))
-    return hy, night
-
 def s92(c, k):   # 8282: hurrying by kick scooter through a café alley at dusk
     pos = 380 * travel(k.ts, k.dur)
     vgrad(c, 0, 860, ('#7C7BD0', '#F2A6C0', '#FFD7B0'))
@@ -629,154 +471,6 @@ def bookshelf(c, x, y, w, h, seed):
         yy = y + 10 + row * 110; line(c, [(x, yy + 100), (x + w, yy + 100)], 4); bx = x + 10
         while bx < x + w - 30:
             bw = r_.uniform(16, 30); bh = r_.uniform(60, 92); box(c, bx, yy + 100 - bh, bw, bh, cols[r_.randrange(6)], 2.5); bx += bw + 2
-
-def s93(c, k):   # Same Place: the second seat by the library window
-    vgrad(c, 0, H, ('#FFF7EC', '#FBEBDA'))
-    bookshelf(c, 0, 80, 420, 700, 93); bookshelf(c, 1500, 80, 420, 700, 94)
-    box(c, 520, 120, 880, 520, '#FFFFFF', 6, 12)
-    c.save(); rr(c, 532, 132, 856, 496, 8); c.clip(); vgrad(c, 132, 628, ('#CFE0FF', '#F5ECFA'))
-    for j in range(5): tree(c, 600 + j * 190, 640, .9, '#CFE7DA')
-    snow(c, k.t, 90, .6, seed=93, a=.9); c.restore()
-    line(c, [(960, 120), (960, 640)], 6); line(c, [(520, 380), (1400, 380)], 6)
-    glow(c, 1260, 520, 200, (1, .9, .7), .35)
-    hy = haru_pose(c, (sit_x(1.3), 780), k.t, k.o, SIT_FEET, ((40, -14), (56, -20)), 1.3, k.g)
-    box(c, 300, 780, 1320, 40, '#D9A982', 4, 8); box(c, 340, 820, 30, 260, '#C08A64', 4); box(c, 1550, 820, 30, 260, '#C08A64', 4)
-    box(c, 860, 750, 140, 30, '#FFFFFF', 3, 3); line(c, [(930, 750), (930, 780)], 3)       # open book
-    box(c, 1030, 712, 44, 68, '#FFE6A8', 3, 6); steam(c, 1052, 706, k.t)
-    box(c, 1180, 560, 170, 220, '#F2D6BE', 4, 16)                                          # the empty chair next to Haru
-    a2 = sm((k.u - .7) / .05)
-    if a2 > 0:
-        c.push_group(); box(c, 1240, 712, 44, 68, '#FFC2D6', 3, 6); steam(c, 1262, 706, k.t); c.pop_group_to_source(); c.paint_with_alpha(a2)
-        heart(c, 1262, 640 - 10 * math.sin(k.t * 3), 1.0, '#FF7AA8', a2)
-    floaters(c, k.t, HX, hy - 60, k.cha * .8, 'heart', 4, 200)
-    return hy, 0.0
-
-def s94(c, k):   # 어떡해 (Oh No): Haru walks into the snack bar and comes your way
-    walk_end = 9.0; pos = 150 * travel(k.ts, walk_end, .6); mv = move_amount(k.ts, walk_end, .6) if k.ts < walk_end else 0.0
-    sit = k.ts > walk_end + 1.0
-    off = pos - 150 * travel(walk_end, walk_end, .6)
-    vgrad(c, 0, H, ('#E3F5EE', '#D3EEE4'))
-    for j in range(30):
-        for q in range(4): c.rectangle(j * 80 - off % 80, 640 + q * 40, 78, 38); c.set_source_rgba(1, 1, 1, .5 if (j + q) % 2 else .2); c.fill()
-    x0 = -off
-    box(c, x0 - 1300, 200, 300, 560, '#FFFFFF', 5, 8); box(c, x0 - 1280, 220, 260, 520, '#CFE7F5', 3, 6); text(c, 'OPEN', x0 - 1150, 300, 40, '#FF7AA8', center=True)
-    box(c, x0 + 160, 120, 640, 300, '#FFF6E0', 5, 14); text(c, 'MENU', x0 + 480, 180, 44, '#E36A4A', center=True)
-    for q, col in enumerate(('#F0554A', '#F5D48A', '#B9E4C9', '#8E6B4E')): c.arc(x0 + 260 + q * 145, 280, 40, 0, 6.3); shp(c, col, 3); line(c, [(x0 + 220 + q * 145, 360), (x0 + 300 + q * 145, 360)], 4)
-    string_lights(c, x0 - 1400, x0 + 1900, 60, 60, k.t, n=30)
-    box(c, x0 + 1100, 520, 500, 240, '#F7D9C4', 5, 10)                                     # counter with the pot
-    c.arc(x0 + 1300, 500, 90, 0, math.pi); shp(c, '#B5B5C8', 4); c.rectangle(x0 + 1220, 470, 160, 30); c.set_source_rgb(*hx('#F0554A')); c.fill()
-    steam(c, x0 + 1300, 450, k.t, 3, 70)
-    for q in range(3): box(c, x0 - 900 + q * 260, 170, 200, 120, ('#FFE3EE', '#E3EEFF', '#FFF6D6')[q], 3, 8)
-    npc(c, x0 + 1120 + 0, 900, k.t, LOOKS[2], 'sit', face=-1, s=1.0)
-    if not sit:
-        hy = haru_walk(c, 820, 900, k.t, k.o, walk=mv, phase=2 * math.pi * .85 * pos / 150, g=k.g)
-    else:
-        hy = haru_pose(c, (sit_x(1.0), 820), k.t, k.o, SIT_FEET, ((44, -14), (60, -18)), 1.0, k.g)
-    box(c, x0 + 640, 830, 440, 30, '#FFFFFF', 4, 8); box(c, x0 + 680, 860, 20, 220, '#D3D3E0', 3); box(c, x0 + 1020, 860, 20, 220, '#D3D3E0', 3)
-    c.arc(x0 + 940, 820, 40, math.pi, 0); shp(c, '#FFFFFF', 3); c.arc(x0 + 940, 812, 30, math.pi, 0); c.set_source_rgb(*hx('#F0554A')); c.fill()
-    if sit: steam(c, x0 + 940, 780, k.t)
-    blush(c, hy, 1.0, .3 + .4 * k.cha)
-    floaters(c, k.t, HX, hy - 60, k.cha, 'heart', 5, 220)
-    return hy, 0.0
-
-def s95(c, k):   # Swing By: inside the house with the yellow gate, cocoa on, porch light left on
-    vgrad(c, 0, H, ('#FFE9D6', '#F7D9C4'))
-    box(c, 1080, 140, 720, 520, '#FFFFFF', 6, 14)
-    c.save(); rr(c, 1092, 152, 696, 496, 8); c.clip()
-    vgrad(c, 152, 648, ('#2A2E6E', '#5E5AA0'))
-    building(c, 1120, 648, 260, 260, '#8C86C0', lit=1.0, seed=95, roof='#6E64A0')
-    box(c, 1450, 430, 260, 218, '#F2C94C', 4, 6); line(c, [(1580, 430), (1580, 648)], 4)                 # yellow gate
-    glow(c, 1440, 420, 140, (1, .88, .6), .7); box(c, 1420, 400, 40, 40, '#FFF4C2', 3, 8)
-    snow(c, k.t, 90, .7, seed=95); c.restore()
-    line(c, [(1440, 140), (1440, 660)], 6); line(c, [(1080, 400), (1800, 400)], 6)
-    string_lights(c, 1080, 1800, 120, 40, k.t, n=12)
-    box(c, 120, 520, 360, 340, '#F4F0FA', 5, 10); box(c, 140, 480, 320, 40, '#B5B5C8', 4, 6)              # stove
-    box(c, 200, 400, 160, 90, '#FF9EC4', 4, 20); steam(c, 280, 396, k.t, 3, 70)
-    box(c, 1100, 700, 640, 160, '#C7B8E8', 5, 30); box(c, 1080, 640, 680, 90, '#D9CCF2', 5, 30)          # sofa with the cat
-    c.arc(1450, 690, 46, math.pi, 0); shp(c, '#F2C49B', 3); c.arc(1500, 660, 24, 0, 6.3); shp(c, '#F2C49B', 3)
-    line(c, [(1490, 640), (1495, 625), (1503, 638)], 3); line(c, [(1508, 640), (1515, 626), (1520, 642)], 3)
-    c.rectangle(0, 860, W, 220); c.set_source_rgb(*hx('#E3C3A8')); c.fill(); line(c, [(0, 860), (W, 860)], 4)
-    sway = 6 * math.sin(k.t * 1.2)
-    hy = haru_walk(c, 820 + sway * 0, 880, k.t, k.o, walk=0.0, g=k.g, s=1.1)
-    floaters(c, k.t, HX, hy - 60, k.cha, 'heart', 5, 200)
-    return hy, .2
-
-def s96(c, k):   # Mood Ring: stop-and-go through a vintage flea market; the ring turns pink
-    stops = lambda ts: 1 - .85 * sm((math.sin(ts * 2 * math.pi / 14) - .55) / .3)
-    dt = 1 / 24; n = int(max(0, k.ts) / dt); key = (round(k.dur, 2), n)
-    if not hasattr(s96, 'cache') or s96.cache[0] != round(k.dur, 2):
-        acc = [0.0]
-        for i in range(int(k.dur / dt) + 400): ts = i * dt; acc.append(acc[-1] + 110 * dt * stops(ts) * move_amount(ts, k.dur))
-        s96.cache = (round(k.dur, 2), acc)
-    acc = s96.cache[1]; pos = acc[min(n, len(acc) - 1)]; mv = stops(k.ts) * move_amount(k.ts, k.dur)
-    vgrad(c, 0, 860, ('#FFD9A8', '#FFE9D2', '#FFF4E6'))
-    glow(c, 1400, 300, 400, (1, .85, .6), .4)
-    skyline(c, pos, .2, 720, ('#F2D2C2', '#EBD3E3'), seed=96, hmin=150, hmax=300)
-    period = 1000
-    for j in range(-1, 4):
-        x0 = j * period - pos % period
-        for q, col in enumerate(('#F7A8B8', '#9ED0C4', '#F5D48A')):
-            sx = x0 + q * 330
-            for s_ in range(5): box(c, sx + s_ * 60, 560, 60, 60, col if s_ % 2 == 0 else '#FFFFFF', 3)
-            line(c, [(sx, 560), (sx, 860)], 6); line(c, [(sx + 300, 560), (sx + 300, 860)], 6)
-            box(c, sx + 10, 730, 280, 40, '#C99A78', 4, 4)
-            for it in range(3):
-                ix = sx + 50 + it * 90; kind = (j + q + it) % 4
-                if kind == 0: c.arc(ix, 708, 22, 0, 6.3); shp(c, '#2B2541', 3); c.arc(ix, 708, 7, 0, 6.3); shp(c, '#FF9EC4', 2)
-                elif kind == 1: box(c, ix - 14, 690, 28, 40, '#FFF4C2', 3, 4); c.move_to(ix - 24, 690); c.line_to(ix + 24, 690); c.line_to(ix + 10, 660); c.line_to(ix - 10, 660); c.close_path(); shp(c, '#F2B9A0', 3)
-                elif kind == 2: c.arc(ix, 712, 20, 0, 6.3); shp(c, '#B9E4C9', 3); line(c, [(ix + 18, 706), (ix + 30, 698)], 4)
-                else: c.arc(ix, 714, 14, 0, 6.3); c.set_line_width(6); c.set_source_rgb(*hx('#F2C94C')); c.stroke()
-        string_lights(c, x0, x0 + 990, 520, 40, k.t, n=14)
-    ground(c, 860, '#F3E2D6', pos)
-    hy = haru_walk(c, 820, 880, k.t, k.o, walk=mv, phase=2 * math.pi * .85 * pos / 110, g=k.g)
-    if HAND[0]:
-        hx_, hy_ = HAND[0]; pk = sm(k.cha * 1.2) if k.u > .1 else 0
-        col = mix(mix('#7FE3A8', '#B48AF0', .5 + .5 * math.sin(k.t * .7)), '#FF7AA8', pk)
-        glow(c, hx_ + 2, hy_ - 4, 40, col, .8); c.arc(hx_ + 2, hy_ - 4, 7, 0, 6.3); c.set_line_width(4); c.set_source_rgb(*col); c.stroke()
-    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 200)
-    return hy, 0.0
-
-def s97(c, k):   # Not That Cold: a park bench on the coldest day, dusk into night
-    u = k.u; dk = sm((u - .15) / .6)
-    vgrad(c, 0, 860, (mix('#F6B8A0', '#1E2058', dk), mix('#F9D2C0', '#4A3C8E', dk), mix('#FFE8D6', '#8C7FC8', dk)))
-    if dk > .4:
-        for j in range(70):
-            r_ = random.Random(j); c.arc(r_.uniform(0, W), r_.uniform(0, 500), r_.uniform(1, 2.2), 0, 6.3); c.set_source_rgba(1, 1, 1, (dk - .4) * 1.5 * (.5 + .4 * math.sin(k.t + j))); c.fill()
-    for j in range(7): tree(c, 80 + j * 300, 760, 1.1 + .1 * (j % 2), mix('#B9E4C9', '#5E7AA0', dk), lights=sm((u - .25) / .1), t=k.t)
-    c.rectangle(0, 760, W, 320); c.set_source_rgb(*mix('#F3EEF7', '#6E6A9E', dk)); c.fill(); line(c, [(0, 760), (W, 760)], 4)
-    lamp(c, 1300, 900, sm((u - .25) / .08), 420)
-    box(c, 560, 640, 760, 40, '#C98B6E', 4, 8); box(c, 560, 700, 760, 40, '#C98B6E', 4, 8)       # bench back
-    hy = haru_pose(c, (sit_x(1.3), 800), k.t, k.o, ((34, 84), (48, 86)), ((26, -14), (34, -10)), 1.3, k.g)
-    box(c, 540, 790, 800, 36, '#D9A982', 4, 8); box(c, 600, 826, 24, 90, '#5B5876', 3); box(c, 1260, 826, 24, 90, '#5B5876', 3)
-    box(c, 1080, 744, 42, 50, '#FFFFFF', 3, 6); steam(c, 1101, 738, k.t)                          # a cup in the empty place
-    blush(c, hy, 1.3, .55)
-    puff(c, HX + 60, hy + 30, k.t)
-    snow(c, k.t, int(140 * sm((u - .35) / .1)), .6, seed=97)
-    floaters(c, k.t, HX, hy - 60, k.cha * .7, 'sparkle', 4, 200)
-    return hy, .75 * dk
-
-def s98(c, k):   # 아무거나 (Whatever): a night food alley, Haru picks for you
-    pos = 120 * travel(k.ts, k.dur); mv = move_amount(k.ts, k.dur)
-    vgrad(c, 0, 860, ('#2A2A62', '#5A3F7E', '#C27A8A'))
-    skyline(c, pos, .15, 640, ('#3E3A78', '#4A3F80'), lit=1.0, seed=98, hmin=160, hmax=300)
-    period = 900
-    for j in range(-1, 5):
-        x0 = j * period - pos % period
-        for q, col in enumerate(('#F0554A', '#F5A85B')):
-            sx = x0 + q * 450
-            box(c, sx, 520, 400, 70, col, 4, 10)
-            for s_ in range(5): box(c, sx + s_ * 80, 590, 40, 30, '#FFFFFF' if s_ % 2 else col, 3)
-            box(c, sx + 30, 680, 340, 180, '#E8D2B8', 4, 6); glow(c, sx + 200, 620, 160, (1, .8, .5), .4)
-            c.arc(sx + 120, 680, 60, math.pi, 0); shp(c, '#B5B5C8', 3); c.rectangle(sx + 70, 660, 100, 20); c.set_source_rgb(*hx('#F0554A')); c.fill()
-            steam(c, sx + 120, 630, k.t, 3, 60)
-            npc(c, sx + 300, 860, k.t, LOOKS[(j + q) % 6], face=-1, s=.85)
-        for q in range(6):
-            lx = x0 + 70 + q * 150; glow(c, lx, 470, 60, (1, .6, .5), .5); c.arc(lx, 470, 22, 0, 6.3); shp(c, '#FF8A7A', 3)
-        line(c, [(x0, 446), (x0 + 900, 446)], 3)
-    ground(c, 860, '#4A3F6E', pos, dcol='#8C7FB0')
-    hy = haru_walk(c, 820, 880, k.t, k.o, walk=mv, phase=2 * math.pi * .85 * pos / 120, g=k.g)
-    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 220)
-    return hy, .8
 
 def s99(c, k):   # New Address: up four flights with a box, then ramyeon on the floor of the empty room
     sw = k.sec.get('Chorus', .3 * k.dur)
@@ -846,6 +540,676 @@ def s100(c, k):   # Arrivals: through the doors of the arrivals hall, back in th
     floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 220)
     return hy, 0.0
 
+# ---------------------------------------------------------------- v2 helpers (scenes that move Haru across the screen set k.hx)
+import front as FR
+
+def glide(ts, T, D, ramp=.6):
+    """distance covered after ts seconds of a move of length D that takes T seconds, soft start and stop"""
+    if ts <= 0: return 0.0
+    if ts >= T: return float(D)
+    return D * travel(ts, T, ramp) / max(1e-6, travel(T, T, ramp))
+
+def stars(c, t, n=70, y1=500, a=1.0, seed=0, dy=0.0):
+    for j in range(n):
+        r_ = random.Random(j + seed * 1000); y = r_.uniform(0, y1) + dy
+        if y < -5 or y > H: continue
+        c.arc(r_.uniform(0, W), y, r_.uniform(1, 2.4), 0, 6.3); c.set_source_rgba(1, 1, 1, a * (.5 + .4 * math.sin(t + j))); c.fill()
+
+def run_pose(c, t, o, prop='bottle', rate=1.45):
+    """runner at the origin (feet on y=0), like mob.run, with a choice of what is in the front hand.
+    Returns the head centre in local units."""
+    ph = t * 2 * math.pi * rate
+    pants, top = hx(o['bottom']), hx(o['top'])
+    bob = 9 * abs(math.cos(ph))
+    c.save(); c.rotate(math.radians(6))
+    hip = (0, -86 - bob)
+    def leg(p, back):
+        a = math.radians(40) * math.sin(p); bend = math.radians(80) * max(0, math.cos(p)) + math.radians(12)
+        x1, y1 = hip[0] + 44 * math.sin(a), hip[1] + 44 * math.cos(a)
+        x2, y2 = x1 + 42 * math.sin(a - bend), y1 + 42 * math.cos(a - bend)
+        mob.paint_leg(c, hip, (x1, y1), (x2, y2), pants, L, back)
+    sh = (2, hip[1] - 62)
+    def arm(p, back):
+        a = -math.radians(40) * math.sin(p)
+        c.set_line_width(12); c.set_source_rgb(*lerp(top, (.3, .2, .1), .3 if back else 0))
+        x1, y1 = sh[0] + 32 * math.sin(a), sh[1] + 32 * math.cos(a)
+        x2, y2 = x1 + 28 * math.sin(a + math.radians(95)), y1 + 28 * math.cos(a + math.radians(95))
+        mob.poly(c, [sh, (x1, y1), (x2, y2)]); return x2, y2
+    leg(ph + math.pi, True); arm(ph, True)
+    mob.torso(c, hip, o, L, top)
+    leg(ph, False)
+    mob.head(c, 6, hip[1] - 116, t, o, L)
+    hx_, hy_ = arm(ph + math.pi, False)
+    if prop == 'bottle':
+        c.set_line_width(3); c.rectangle(hx_ - 8, hy_ - 30, 16, 34); shp(c, '#7FD3F7', 3)
+        c.rectangle(hx_ - 5, hy_ - 38, 10, 8); shp(c, o['phones'], 3)
+        c.arc(hx_, hy_ - 6, 8, 0, 2 * math.pi); shp(c, ch.SKIN, 3)
+    else:
+        ch._prop(c, prop, hx_ + 2, hy_ + 8, t, L, o.get('sleeve', '#C68B59'))
+    c.restore()
+    a = math.radians(6); x, y = 6, hip[1] - 116
+    return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+
+# ---------------------------------------------------------------- 84 Blue Hour: rooftop walk, then into the cable car for real
+def cable_car(c, fx, fy, open_, draw_haru, door_clip_haru=True, col='#FFD9E4'):
+    """side view of a cable-car cabin with its floor centre at (fx, fy). The door is the left end of the side facing us.
+    draw_haru() is called between the inside and the shell, then again clipped to the outside of the door."""
+    line(c, [(fx, fy - 330), (fx, fy - 420)], 7); box(c, fx - 26, fy - 436, 52, 24, '#5B5876', 4, 8)
+    rr(c, fx - 180, fy - 330, 360, 340, 34); c.set_source_rgb(*hx('#36407E')); c.fill()
+    box(c, fx - 150, fy - 120, 300, 40, '#4C5698', 3, 8)                                    # bench along the back wall
+    hy = draw_haru()
+    c.new_path(); rr(c, fx - 180, fy - 330, 360, 340, 34)
+    rr(c, fx - 60, fy - 300, 210, 140, 18); rr(c, fx - 165, fy - 300, 95, 294, 14)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgb(*C(col)); c.fill_preserve(); c.set_source_rgb(*L); c.set_line_width(5); c.stroke(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    rr(c, fx - 60, fy - 300, 210, 140, 18); c.set_source_rgba(.85, .92, 1, .16); c.fill()
+    line(c, [(fx - 180, fy - 40), (fx + 180, fy - 40)], 3)
+    box(c, fx - 90, fy - 352, 180, 28, '#FFF4C2', 4, 10); text(c, 'BLUE HOUR', fx, fy - 331, 18, '#5B6FA8', center=True)
+    off = 100 * open_                                                                         # sliding door
+    c.new_path(); rr(c, fx - 165 + off, fy - 300, 95, 294, 14); rr(c, fx - 155 + off, fy - 288, 75, 120, 10)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgb(*mix(col, '#FFFFFF', .25)); c.fill_preserve(); c.set_source_rgb(*L); c.set_line_width(4); c.stroke(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    rr(c, fx - 155 + off, fy - 288, 75, 120, 10); c.set_source_rgba(.85, .92, 1, .25); c.fill()
+    if door_clip_haru:
+        c.save(); c.rectangle(-4000, -4000, fx - 165 + 4000, 9000); c.clip(); draw_haru(); c.restore()
+    return hy
+
+def s84(c, k):
+    dur, ts = k.dur, k.ts; s_ = 1.05
+    Tw = .40 * dur; spd = 105.0
+    XS = spd * travel(Tw, Tw, 2.0); wpos = spd * travel(ts, Tw, 2.0)
+    blue = sm(k.u / .45)
+    a = math.radians(21); dx_, dy_ = math.cos(a), -math.sin(a)
+    FX0, FY0 = XS + 1090, 880.0
+    Ta, Td = Tw - 7.0, Tw + 8.0; Tin0, Tin = Tw + 3.0, 2.6
+    if ts < Td:
+        u = max(0.0, min(1.0, (ts - Ta) / (Tw + 1 - Ta))); sc = 1500 * (1 - u) ** 2.2
+    else: sc = -38 * travel(ts - Td, 1e5, 4.0) * 0 + 38 * travel(ts - Td, 1e5, 4.0)
+    fx, fy = FX0 + sc * dx_, FY0 + sc * dy_
+    open_ = sm((ts - (Tw + 1.4)) / 1.0) * (1 - sm((ts - (Tw + 6.0)) / 1.0))
+    din = glide(ts - Tin0, Tin, FX0 - (820 + XS), .5)
+    if ts < Tw: hxw, hgy, walk, dist = 820 + wpos, 880.0, move_amount(ts, Tw, 2.0), wpos
+    else:
+        hxw, hgy = 820 + XS + din + (fx - FX0), fy
+        walk = move_amount(ts - Tin0, Tin, .5) if Tin0 <= ts <= Tin0 + Tin else 0.0; dist = XS + din
+    if ts < Td: camx, camy = min(wpos, XS), 0.0
+    else:
+        e = sm((ts - Td) / 8.0); camx, camy = fx - (1090 + (1000 - 1090) * e), fy - (880 + (700 - 880) * e)
+    sway = .02 * math.sin(k.t * 1.3) * sm((ts - Td) / 2.0)
+    # sky, far city, tower
+    vgrad(c, 0, H, (mix('#F7B8A8', '#2E3A86', blue), mix('#FAD6C8', '#5E6CC4', blue), mix('#FFE9D6', '#A99BE0', blue)))
+    stars(c, k.t, 70, 520, a=sm((blue - .5) / .4), seed=84, dy=-camy * .05)
+    c.save(); c.translate(0, -camy * .22)
+    skyline(c, camx, .12, 820, (mix('#E0C8D8', '#3B4791', blue), mix('#D8D0EA', '#45509C', blue)), lit=sm((k.u - .15) / .25), seed=84, hmin=120, hmax=300)
+    tower(c, 1520 - (camx * .12) % 2600, 820, 1.0, sm((k.u - .2) / .2))
+    c.restore()
+    c.save(); c.translate(0, -camy * .45)
+    skyline(c, camx, .4, 1000, (mix('#D8C2D8', '#353F86', blue), mix('#CFC6E8', '#3E4A92', blue)), lit=sm((k.u - .15) / .25), seed=841, hmin=140, hmax=320, wmin=150, wmax=240)
+    c.restore()
+    if k.u > .1 and camy > -40: string_lights(c, -40, W + 40, 110 - camy * 3, 60, k.t, n=16, lit=sm((k.u - .1) / .2))
+    # the rooftop and the building below it (world)
+    c.save(); c.translate(-camx, -camy)
+    x0, x1 = camx - 100, camx + W + 100
+    c.rectangle(x0, 790, x1 - x0, 300); c.set_source_rgb(*mix('#E9E2EE', '#7E80B8', blue)); c.fill(); line(c, [(x0, 790), (x1, 790)], 4)
+    c.rectangle(x0, 1090, x1 - x0, 3000); c.set_source_rgb(*mix('#D9C7DD', '#4A4F8E', blue)); c.fill(); line(c, [(x0, 1090), (x1, 1090)], 5)
+    for yy in range(1130, 1090 + 3000, 130):
+        if yy - camy > H + 20 or yy - camy < -100: continue
+        for xx in range(int(x0 // 150) * 150, int(x1), 150):
+            box(c, xx + 30, yy, 80, 80, mix('#FFF4D6', '#FFE08A', blue) if (xx // 150 + yy // 130) % 3 else mix('#E8E0F0', '#5E64A0', blue), 3, 6)
+    rail_end = FX0 - 300
+    for xx in range(int(x0 // 90) * 90, int(min(x1, rail_end)), 90): line(c, [(xx, 790), (xx, 705)], 6, '#F4F0FA'); line(c, [(xx, 790), (xx, 705)], 2)
+    if x0 < rail_end:
+        for yy in (705, 748): line(c, [(x0, yy), (min(x1, rail_end), yy)], 8, '#F4F0FA'); line(c, [(x0, yy), (min(x1, rail_end), yy)], 3)
+    # station: platform, gantry, sign
+    c.rectangle(FX0 - 300, 880, 700, 210); c.set_source_rgb(*mix('#F4EEF7', '#9C9ED0', blue)); c.fill()
+    line(c, [(FX0 - 300, 900), (FX0 + 400, 900)], 8, '#FFD36E')
+    for px in (FX0 - 300, FX0 + 300):
+        line(c, [(px, 880), (px, 400)], 16, '#E8E2F2'); line(c, [(px, 880), (px, 400)], 4)
+    box(c, FX0 - 330, 372, 660, 40, '#E8E2F2', 4, 8)
+    box(c, FX0 - 400, 560, 150, 60, '#2B2541', 4, 10); text(c, 'CABLE', FX0 - 325, 600, 24, '#FFD36E', center=True)
+    gx, gy = FX0, FY0 - 428
+    line(c, [(gx - 3000 * dx_, gy - 3000 * dy_), (gx + 6000 * dx_, gy + 6000 * dy_)], 4, '#E6E6F2'); line(c, [(gx - 3000 * dx_, gy - 3000 * dy_), (gx + 6000 * dx_, gy + 6000 * dy_)], 1.5)
+    def draw_haru():
+        return haru_walk(c, hxw, hgy, k.t, k.o, walk=walk, phase=2 * math.pi * dist / 170, g=k.g, s=s_)
+    c.save(); c.translate(fx, fy - 428); c.rotate(sway); c.translate(-fx, -(fy - 428))
+    if ts > Ta - 1: hy = cable_car(c, fx, fy, open_, draw_haru)
+    else: hy = draw_haru()
+    c.restore()
+    c.restore()
+    hy -= camy; k.hx = hxw - camx + 6 * s_
+    floaters(c, k.t, k.hx, hy - 50, k.cha * .7, 'sparkle', 5, 240)
+    return hy, (.55 * blue if ts < Td else .7)
+
+# ---------------------------------------------------------------- 85 Take Your Time: running with the flowers
+def s85(c, k):
+    pos = 400 * travel(k.ts, k.dur, 1.5)
+    vgrad(c, 0, 860, ('#232A5C', '#4A3F7E', '#8C6FA8'))
+    stars(c, k.t, 80, 400, seed=85)
+    skyline(c, pos, .2, 700, ('#3B3870', '#463F7C'), lit=1.0, seed=851, hmin=200, hmax=380)
+    skyline(c, pos, .6, 860, ('#C98A7A', '#B87A6E', '#D49A86'), lit=1.0, seed=852, hmin=230, hmax=330, wmin=200, wmax=300)
+    for j in range(5):
+        x = (j * 620 - pos * .6) % 3100 - 300; string_lights(c, x, x + 520, 560, 50, k.t, n=10)
+    ground(c, 860, '#5C4F7A', pos, dcol='#8C7FB0')
+    for j in range(-1, 4): lamp(c, j * 900 - pos % 900 + 300, 860, 1.0, 320)
+    bokeh(c, k.t, 22, seed=85, scroll=pos, f=.3, a=.3)
+    o = ch.OUTFITS[k.o]; mob.O = o
+    c.save(); c.translate(800, 880); hx_, hy_ = run_pose(c, k.t, o, 'bouquet', 1.35); c.restore()
+    for j in range(3):                                   # petals flying off behind
+        u_ = (k.t * .9 + j * .33) % 1
+        c.arc(780 - 260 * u_, 700 + 60 * math.sin(u_ * 7 + j), 6, 0, 6.3); c.set_source_rgba(*hx(('#FF9EC4', '#FFFFFF', '#FFD36E')[j]), 1 - u_); c.fill()
+    hy = 880 + hy_; k.hx = 800 + hx_
+    floaters(c, k.t, k.hx, hy - 50, k.cha, 'heart', 5, 220)
+    return hy, .85
+
+# ---------------------------------------------------------------- 88 모르는 척: what the photo-booth camera sees
+BOOTH_POSES = [  # (left hand, right hand) relative to the head centre, head tilt
+    (((-14, 112), (44, -8)), -.10),      # V by the face
+    (((-30, -74), (30, -74)), .0),       # heart over the head
+    (((-38, 26), (38, 26)), .08),        # cheeks
+    (((-34, -60), (34, -60)), -.05),     # bunny ears
+]
+def _booth_extra(c, x, hy, s, pose, a=1.0):
+    if pose == 1: heart(c, x, hy - 92 * s, 1.3 * s, '#FF7AA8', a)
+    if pose == 3:
+        for sx in (-1, 1):
+            c.save(); c.translate(x + sx * 34 * s, hy - 70 * s); c.rotate(sx * .15); c.scale(s, s)
+            for d in (-5, 5): rr(c, d - 4, -30, 8, 28, 4); shp(c, ch.SKIN, 3)
+            c.restore()
+    if pose == 0:
+        c.save(); c.translate(x + 44 * s, hy - 18 * s); c.rotate(.2); c.scale(s, s)
+        for d in (-5, 5): rr(c, d - 4, -30, 8, 28, 4); shp(c, ch.SKIN, 3)
+        c.restore()
+
+def s88(c, k):
+    every = 7.0; ts = max(0.0, k.ts); n = int(ts // every); ph = (ts % every) / every
+    pose = n % 4; prev = (n - 1) % 4 if n > 0 else 0
+    blend = sm((ph - .02) / .1)
+    hands = tuple(tuple(BOOTH_POSES[prev][0][q][j] + (BOOTH_POSES[pose][0][q][j] - BOOTH_POSES[prev][0][q][j]) * blend for j in (0, 1)) for q in (0, 1))
+    tilt = BOOTH_POSES[prev][1] + (BOOTH_POSES[pose][1] - BOOTH_POSES[prev][1]) * blend
+    # backdrop: a soft pink curtain with pleats, the booth light from the front
+    vgrad(c, 0, H, ('#FFE3EC', '#FFD0DF'))
+    for j in range(24):
+        x = j * 84 + 10 * math.sin(k.t * .5 + j)
+        g = cairo.LinearGradient(x, 0, x + 84, 0); g.add_color_stop_rgba(0, 1, 1, 1, .0); g.add_color_stop_rgba(.5, 1, 1, 1, .22); g.add_color_stop_rgba(1, .85, .5, .62, .12)
+        c.rectangle(x, 0, 84, H); c.set_source(g); c.fill()
+    glow(c, 900, 420, 520, (1, 1, 1), .35)
+    s_ = 2.5; X, HY = 880, 400
+    box(c, X - 150, HY + 116 * s_ + 6, 300, 40, '#E5D4FF', 4, 14)                               # stool
+    g = k.g
+    FR.front(c, X, HY, k.t, k.o, s=s_, legs='sit', hands=hands if not g.get('reach') else None, don=g.get('don', 1), reach=g.get('reach', 0), press=g.get('press', 0), tilt=tilt)
+    _booth_extra(c, X, HY, s_, pose, blend)
+    # viewfinder corners + countdown on the booth screen
+    for (cx_, cy_, sx, sy) in ((300, 120, 1, 1), (1500, 120, -1, 1), (300, 960, 1, -1), (1500, 960, -1, -1)):
+        line(c, [(cx_, cy_ + 60 * sy), (cx_, cy_), (cx_ + 60 * sx, cy_)], 7, '#FFFFFF')
+    cd = 3 - int((ph - .4) / .12) if .4 <= ph < .76 else 0
+    if cd > 0 and k.ts > 0:
+        c.arc(1400, 230, 64, 0, 6.3); c.set_source_rgba(1, 1, 1, .85); c.fill(); text(c, str(cd), 1400, 262, 88, '#FF7AA8', center=True)
+    # the printed strip, one photo per flash
+    sx0 = 1600; box(c, sx0, 110, 230, 820, '#FFFFFF', 4, 10)
+    shots = n % 4 + (1 if ph > .8 else 0) if k.ts > 0 else 0
+    for q in range(4):
+        fy = 130 + q * 190; box(c, sx0 + 18, fy, 194, 170, ('#FFE3EE', '#E3EEFF', '#FFF6D6', '#E8FFF2')[q], 3, 6)
+        if q < shots:
+            c.save(); rr(c, sx0 + 18, fy, 194, 170, 6); c.clip()
+            FR.front(c, sx0 + 115, fy + 72, k.t, k.o, s=.62, legs='none', hands=BOOTH_POSES[q][0], tilt=BOOTH_POSES[q][1])
+            _booth_extra(c, sx0 + 115, fy + 72, .62, q)
+            c.restore()
+    text(c, 'HARU', sx0 + 115, 900, 26, '#FF7AA8', center=True)
+    if k.ts > 0 and .76 < ph < .92:
+        c.set_source_rgba(1, 1, 1, .9 * (1 - (ph - .76) / .16)); c.paint()
+    k.hx = X; k.bub = (190, -170)
+    hy = HY
+    floaters(c, k.t, X, hy - 60, k.cha, 'heart', 6, 300)
+    return hy, 0.0
+
+# ---------------------------------------------------------------- 89 Morning Person: run to the stop, the bus pulls in, step up, doors close, off we go
+def city_bus(c, bx, gy, t, open_, draw_inside, draw_outside_haru=None):
+    """side view of a city bus heading right; bx = centre of the front door, gy = road. Floor inside at gy - 60."""
+    col, stripe = '#8ED9C8', '#FF9EC4'
+    x0, x1, yt, yb = bx - 700, bx + 110, gy - 390, gy - 30
+    c.new_path(); rr(c, x0, yt, x1 - x0, yb - yt, 30); c.set_source_rgb(*hx('#3F4C80')); c.fill()        # inside
+    for j in range(5):
+        npc(c, bx - 620 + j * 115, gy - 60, t, LOOKS[(j + 2) % 6], face=1, s=.85)
+    hy = draw_inside()
+    c.new_path(); rr(c, x0, yt, x1 - x0, yb - yt, 30)
+    wins = [(bx - 670 + j * 115, yt + 50, 100, 130) for j in range(5)]
+    for (wx, wy, ww, wh) in wins: rr(c, wx, wy, ww, wh, 10)
+    rr(c, bx - 58, yt + 40, 116, yb - yt - 46, 10)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgb(*hx(col)); c.fill_preserve(); c.set_source_rgb(*L); c.set_line_width(5); c.stroke(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    for (wx, wy, ww, wh) in wins: rr(c, wx, wy, ww, wh, 10); c.set_source_rgba(.85, .93, 1, .2); c.fill()
+    c.rectangle(x0 + 4, yb - 110, bx - 62 - x0, 26); c.set_source_rgb(*hx(stripe)); c.fill()
+    c.move_to(bx + 66, yt + 40); c.line_to(x1 - 6, yt + 60); c.line_to(x1 - 2, yt + 200); c.line_to(bx + 66, yt + 200); c.close_path(); shp(c, '#CFE8FF', 4)   # windscreen
+    box(c, x0 + 40, yt + 8, 150, 34, '#2B2541', 3, 8); text(c, '07  RIVERSIDE', x0 + 115, yt + 33, 16, '#FFD36E', center=True)
+    c.arc(x1 - 6, yb - 70, 10, 0, 6.3); shp(c, '#FFF4C2', 3)
+    w = 54 * (1 - .82 * open_)                                                                    # folding doors
+    for side in (-1, 1):
+        dx0 = bx + side * (58 - w) if side > 0 else bx - 58
+        c.new_path(); rr(c, dx0, yt + 40, w, yb - yt - 46, 6); rr(c, dx0 + 8, yt + 56, max(1, w - 16), 170, 4)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgb(*mix(col, '#FFFFFF', .3)); c.fill_preserve(); c.set_source_rgb(*L); c.set_line_width(3.5); c.stroke(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+        rr(c, dx0 + 8, yt + 56, max(1, w - 16), 170, 4); c.set_source_rgba(.85, .93, 1, .25); c.fill()
+    for wx_ in (bx - 560, bx - 150): mob.wheel(c, wx_, gy - 36, 46, -bx / 46, L)
+    if draw_outside_haru: hy = draw_outside_haru()
+    return hy
+
+def s89(c, k):
+    dur, ts = k.dur, k.ts; u = k.u; sun = sm(u / .6)
+    T1 = .46 * dur; vr = 420.0; vw = 140.0
+    # Haru's distance: run, slow to a walk, stop at the bus stop; after the bus leaves he rides with it
+    def haru_x(t_):
+        if t_ < T1 - 3.0: return vr * travel(t_, 1e5, 1.5)
+        tau = max(0.0, min(3.0, t_ - (T1 - 3.0)))
+        return vr * travel(T1 - 3.0, 1e5, 1.5) + vr * (1 - (1 - tau / 3) ** 3)
+    XH = haru_x(T1)
+    Td = T1 + 4.6
+    bus_d = 520 * travel(ts - Td, 1e5, 4.0) if ts > Td else 0.0
+    hxw = haru_x(ts) + bus_d
+    ub = max(0.0, min(1.0, (ts - (T1 - 7.0)) / 7.0)); bxw = XH - 3000 * (1 - ub) ** 2 + bus_d
+    pos = hxw
+    vgrad(c, 0, 860, (mix('#2B2F6E', '#9FD0FF', sun), mix('#7A64A8', '#FFE3C8', sun), mix('#E8A0A8', '#FFF3D6', sun)))
+    gl = sm((u - .2) / .4); glow(c, 1500, 760 - 400 * gl, 300, (1, .85, .6), .6 * gl); c.arc(1500, 760 - 400 * gl, 60, 0, 6.3); c.set_source_rgba(1, .9, .6, gl); c.fill()
+    skyline(c, pos, .25, 760, (mix('#4A4A86', '#C9D6EE', sun), mix('#5A4E8E', '#E2D6EE', sun)), lit=1 - sun, seed=89, hmin=120, hmax=300)
+    period = 900
+    for j in range(-1, 4):
+        x0 = j * period - (pos * .9) % period
+        building(c, x0 + 60, 860, 280, 250, mix('#8E86B8', '#FFE3D3', sun), lit=1 - sun, seed=j, roof=mix('#6E64A0', '#E9A9A0', sun))
+        building(c, x0 + 420, 860, 300, 300, mix('#7E8EB8', '#E3EEFF', sun), lit=1 - sun, seed=j + 3, roof=mix('#5E6EA0', '#9DB8F5', sun))
+    ground(c, 860, mix('#6E6A92', '#F3E9F7', sun), pos, dcol='#FFFFFF')
+    c.rectangle(0, 940, W, 140); c.set_source_rgb(*mix('#5C587E', '#DCD6EA', sun)); c.fill(); line(c, [(0, 940), (W, 940)], 4)
+    stop_x = XH - pos + 800 - 190                                                                    # bus stop sign by the kerb
+    if -200 < stop_x < W + 200:
+        line(c, [(stop_x, 880), (stop_x, 600)], 8, '#5B5876'); c.arc(stop_x, 590, 44, 0, 6.3); shp(c, '#FFFFFF', 5); text(c, 'BUS', stop_x, 600, 24, '#3FBF8F', center=True)
+        box(c, stop_x - 160, 640, 120, 160, '#E8F4FF', 4, 8)
+    o = ch.OUTFITS[k.o]; mob.O = o
+    open_ = sm((ts - (T1 + .2)) / .7) * (1 - sm((ts - (T1 + 3.0)) / .7))
+    step = sm((ts - (T1 + 1.1)) / 1.0); inside = ts >= T1 + 1.1
+    gyb = 880; bsx = bxw - pos + 800
+    tau = max(0.0, min(3.0, ts - (T1 - 3.0))); spd_now = vr * (1 - tau / 3) ** 2
+    if ts < T1 - 1.8:
+        def runner():
+            c.save(); c.translate(800, 880); hx_, hy_ = run_pose(c, k.t, o, 'bottle', 1.45); c.restore(); return 880 + hy_
+        draw = runner; k.hx = 827
+    else:
+        wv = min(1.0, spd_now / 150) if ts < T1 else (sm((ts - (T1 + 1.1)) / .3) * (1 - sm((ts - (T1 + 1.8)) / .3)) * .6)
+        gy_h = 880 - 60 * step
+        def draw():
+            return haru_walk(c, 800, gy_h, k.t, k.o, walk=wv, phase=2 * math.pi * (haru_x(min(ts, T1)) + 120 * step) / 170, g=k.g, s=1.0)
+        k.hx = 806
+    if ts > T1 - 8.0 and bsx < W + 900:
+        hy = city_bus(c, bsx, gyb, k.t, open_, draw if inside else (lambda: 0), None if inside else draw)
+    else: hy = draw()
+    floaters(c, k.t, k.hx, hy - 40, k.cha, 'sparkle', 5, 240)
+    return hy, .6 * (1 - sun)
+
+# ---------------------------------------------------------------- 91 TMI: bumper cars, climb out, walk to the wheel, step into a gondola, the wheel turns
+def gondola(c, px, py, col, open_=0.0, inner=None, glow_a=0.0):
+    """gondola hanging from (px, py); cabin floor at py + 255. inner() draws whoever is inside."""
+    line(c, [(px, py), (px, py + 30)], 5)
+    rr(c, px - 110, py + 30, 220, 240, 30); c.set_source_rgb(*hx('#2C2A6A')); c.fill()
+    hy = inner() if inner else None
+    c.new_path(); rr(c, px - 110, py + 30, 220, 240, 30); rr(c, px - 95, py + 56, 190, 109, 16)
+    if open_ > 0: rr(c, px - 50, py + 165, 100, 90, 4)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgb(*C(col)); c.fill_preserve(); c.set_source_rgb(*L); c.set_line_width(4); c.stroke(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    rr(c, px - 95, py + 56, 190, 109, 16); c.set_source_rgba(.85, .9, 1, .14 + .25 * glow_a); c.fill()
+    off = 100 * open_
+    box(c, px - 50 + off, py + 165, 100, 90, mix(col, '#FFFFFF', .3), 3, 4)
+    return hy
+
+def s91(c, k):
+    dur, ts = k.dur, k.ts
+    p2 = k.sec.get('Part Two', .62 * dur); Tx = max(20.0, p2 - 20.0)
+    Rw = 900.0; n_g = 16; om = 2 * math.pi / 80
+    Hx_, Hy_ = 2420.0 + 820, 945 - 255 - Rw
+    Tb = Tx + 16.0
+    ang0 = lambda t_: math.pi / 2 - om * (t_ - Tb)          # angle of Haru's gondola (counter-clockwise)
+    # Haru through the sequence (world coordinates; the bumper arena is the screen at camera 0)
+    jx_amp = 1 - sm((ts - Tx) / 1.5)
+    jx = 16 * math.sin(k.t * 2.3) * jx_amp; jy = 6 * math.sin(k.t * 5) * jx_amp
+    stand = sm((ts - (Tx + 1.5)) / 1.5); climb = (ts - (Tx + 3.0)) / 1.2
+    wstart = Tx + 4.2; xc = sit_x(1.0) + 6 + 110
+    walk_T = 10.0; walk_d = Hx_ - xc
+    a_h = ang0(ts); gpx, gpy = Hx_ + Rw * math.cos(a_h), Hy_ + Rw * math.sin(a_h)
+    seat = sm((ts - (Tb + 1.0)) / 1.2)
+    # camera
+    if ts < wstart: cx_, cy_, z = 960.0, 540.0, 1.0
+    elif ts < Tb + 2.5:
+        hxw = xc + glide(ts - wstart, walk_T, walk_d, .8) if ts < Tb else gpx
+        cx_, cy_, z = hxw + 140, 540.0, 1.0
+    else:
+        e = sm((ts - (Tb + 2.5)) / 7.0)
+        fcx, fcy = gpx + 140, 540 + (gpy + 255 - 945)
+        cx_, cy_, z = fcx + (Hx_ - fcx) * e, fcy + (Hy_ + 60 - fcy) * e, 1 - .55 * e
+    nt = sm((ts - wstart) / 12.0)
+    night = .8 * nt
+    vgrad(c, 0, H, (mix('#FFE3EE', '#1E2058', nt), mix('#F3DDF0', '#4A3C8E', nt), mix('#E5D4FF', '#B08AD0', nt)))
+    stars(c, k.t, 90, 700, a=nt, seed=91)
+    skyline(c, cx_ * .1, 1.0, 1000 - (1 - z) * 260, (mix('#D7C2F5', '#2E2C6E', nt), mix('#CDBAE8', '#3A3480', nt)), lit=nt, seed=91, hmin=80, hmax=220)
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx_, -cy_)
+    # amusement-park ground
+    c.rectangle(-600, 945, Hx_ + 2400, 1600); c.set_source_rgb(*mix('#CFC2EA', '#3A3470', nt)); c.fill(); line(c, [(-600, 945), (Hx_ + 1800, 945)], 4)
+    # bumper arena (left)
+    c.rectangle(-200, 620, 2120, 325); c.set_source_rgb(*hx('#CFC2EA')); c.fill(); line(c, [(-200, 620), (1920, 620)], 4)
+    for j in range(13):
+        for q in range(3):
+            if (j + q) % 2: c.rectangle(j * 170 - 140 + q * 20, 640 + q * 100, 170, 100); c.set_source_rgba(1, 1, 1, .25); c.fill()
+    for xx in range(-200, 1921, 160): line(c, [(xx, 620), (xx, 300)], 4, '#E8E2F2')
+    string_lights(c, -200, 1920, 300, 60, k.t, n=20)
+    for j, (col, lk) in enumerate((('#7FD3F7', LOOKS[0]), ('#FFD36E', LOOKS[3]), ('#B9E4C9', LOOKS[5]))):
+        bx = 300 + j * 640 + 160 * math.sin(k.t * .7 + j * 2); by = 760 + 60 * math.sin(k.t * .9 + j)
+        if abs(bx - 820) < 220: bx += 440
+        npc(c, bx - 10, by + 10, k.t, lk, 'sit', face=-1 if j % 2 else 1, s=.8)
+        box(c, bx - 110, by - 20, 220, 80, col, 4, 36); box(c, bx - 120, by + 40, 240, 26, '#2B2541', 3, 13)
+    hcx, hcy = 820 + jx, 760 + jy                          # Haru's car
+    def car():
+        box(c, hcx - 130, hcy, 260, 90, '#FF9EC4', 4, 40); box(c, hcx - 140, hcy + 70, 280, 30, '#2B2541', 3, 15)
+        line(c, [(hcx - 90, hcy), (hcx - 90, hcy - 200)], 4); glow(c, hcx - 90, hcy - 200, 30, (1, 1, .7), (.6 + .4 * math.sin(k.t * 20)) * jx_amp)
+    # path to the wheel: lamps and trees
+    for xx in range(2100, int(Hx_ + 1800), 420):
+        lamp(c, xx, 945, nt, 300); tree(c, xx + 200, 945, 1.0, mix('#B9E4C9', '#4A6A8E', nt), snow_cap=False, lights=nt, t=k.t)
+    # the wheel: legs, rim, spokes, gondolas
+    for sx in (-1, 1): line(c, [(Hx_, Hy_), (Hx_ + sx * 520, 945)], 18, '#E8E2F2'); line(c, [(Hx_, Hy_), (Hx_ + sx * 520, 945)], 4)
+    ang_all = ang0(ts)
+    for rr_ in (Rw, Rw - 40):
+        c.arc(Hx_, Hy_, rr_, 0, 6.3); c.set_line_width(10); c.set_source_rgb(*hx('#F4F0FA')); c.stroke(); c.arc(Hx_, Hy_, rr_, 0, 6.3); c.set_line_width(3); c.set_source_rgb(*L); c.stroke()
+    for j in range(n_g):
+        a_ = ang_all + j * 2 * math.pi / n_g; px_, py_ = Hx_ + Rw * math.cos(a_), Hy_ + Rw * math.sin(a_)
+        line(c, [(Hx_, Hy_), (px_, py_)], 3, '#E8E2F2')
+        if nt > .1: glow(c, px_, py_, 30, C(('#FFB3CF', '#FFE6A8', '#BFE3FF')[j % 3]), .7 * nt)
+    c.arc(Hx_, Hy_, 46, 0, 6.3); shp(c, '#FFD36E', 4)
+    box(c, Hx_ - 200, 945 - 20, 400, 24, '#E8E2F2', 4, 6)                        # boarding platform
+    cols = ('#FFB3CF', '#FFE6A8', '#BFE3FF', '#D9F0E2')
+    def haru_now():
+        if ts < Tx + 1.5:
+            return haru_pose(c, (sit_x(1.0) + jx, 760 + jy), k.t, k.o, SIT_FEET, ((44, -24), (60, -30)), 1.0, k.g)
+        if ts < Tx + 3.0:
+            ft = tuple(tuple(SIT_FEET[q][j_] + (((-4, 86), (8, 86))[q][j_] - SIT_FEET[q][j_]) * stand for j_ in (0, 1)) for q in (0, 1))
+            hd = tuple(tuple(((44, -24), (60, -30))[q][j_] + (((-14, 8), (16, 10))[q][j_] - ((44, -24), (60, -30))[q][j_]) * stand for j_ in (0, 1)) for q in (0, 1))
+            return haru_pose(c, (sit_x(1.0), 760 - 4 * stand), k.t, k.o, ft, hd, 1.0, k.g)
+        if ts < wstart:
+            v = max(0.0, min(1.0, climb)); x_ = 820 + 110 * sm(v); y_ = 844 + (945 - 844) * sm(v) - 60 * math.sin(math.pi * v)
+            return haru_walk(c, x_, y_, k.t, k.o, walk=.8 * math.sin(math.pi * v), g=k.g, s=1.0)
+        if ts < Tb:
+            d_ = glide(ts - wstart, walk_T, walk_d, .8)
+            return haru_walk(c, xc + d_, 945, k.t, k.o, walk=move_amount(ts - wstart, walk_T, .8), phase=2 * math.pi * d_ / 170, g=k.g, s=1.0)
+        if seat <= 0:
+            return haru_walk(c, gpx, gpy + 255, k.t, k.o, walk=0.0, g=k.g, s=.8)
+        ft = tuple(tuple(((-4, 86), (8, 86))[q][j_] + (SIT_FEET[q][j_] - ((-4, 86), (8, 86))[q][j_]) * seat for j_ in (0, 1)) for q in (0, 1))
+        return haru_pose(c, (gpx - 6 * .8, gpy + 255 - 86 * .8), k.t, k.o, ft, LAP, .8, k.g)
+    hy_w = None
+    out_first = ts < Tx + 3.0 + .6                     # still in the car: car drawn over the legs
+    if ts < wstart and out_first:
+        hy_w = haru_now(); car()
+    elif ts < wstart:
+        car(); hy_w = haru_now()
+    else: car()
+    for j in range(n_g):
+        a_ = ang_all + j * 2 * math.pi / n_g; px_, py_ = Hx_ + Rw * math.cos(a_), Hy_ + Rw * math.sin(a_)
+        if j == 0:
+            inside = ts >= Tb
+            op = sm((ts - (Tb - 2.0)) / .8) * (1 - sm((ts - (Tb + .6)) / .6))
+            r_ = gondola(c, px_, py_, cols[j % 4], op, haru_now if (inside and ts >= wstart) else None, nt)
+            if inside and ts >= wstart: hy_w = r_
+        else: gondola(c, px_, py_, cols[j % 4], 0.0, None, nt)
+    if ts >= wstart and ts < Tb: hy_w = haru_now()
+    # Haru's head on screen
+    if ts < wstart and ts < Tx + 3.0: hxw_ = sit_x(1.0) + 6 + jx
+    elif ts < wstart: hxw_ = 820 + 110 * sm(max(0.0, min(1.0, climb))) + 6
+    elif ts < Tb: hxw_ = xc + glide(ts - wstart, walk_T, walk_d, .8) + 6
+    else: hxw_ = gpx + 6 * .8
+    c.restore()
+    hy = (hy_w - cy_) * z + H / 2; k.hx = (hxw_ - cx_) * z + W / 2
+    snow(c, k.t, int(60 * nt), .5, seed=9, a=.6)
+    floaters(c, k.t, k.hx, hy - 50 * z, k.cha, 'heart', 5, 220 * z, ('#7FE3C8', '#B07A4F', '#FFB3CF'))
+    return hy, night
+
+# ---------------------------------------------------------------- 93 Same Place: seen from the street through the cafe window, people walk past
+def s93(c, k):
+    u = k.u; ev = sm(u / .6)
+    vgrad(c, 0, H, (mix('#C9D8F2', '#3A3F7E', ev), mix('#F2DCE6', '#7A6AAE', ev)))
+    # facade around the big window
+    c.rectangle(0, 0, W, 900); c.set_source_rgb(*mix('#EAD7C6', '#8C7A9E', ev * .6)); c.fill()
+    for yy in range(20, 900, 46):
+        for xx in range(-60 + (yy // 46 % 2) * 60, W, 120): c.rectangle(xx, yy, 116, 42); c.set_source_rgba(1, 1, 1, .08); c.fill()
+    WX0, WY0, WX1, WY1 = 300, 150, 1620, 840
+    c.save(); c.rectangle(WX0, WY0, WX1 - WX0, WY1 - WY0); c.clip()
+    vgrad(c, WY0, WY1, ('#FBE7D3', '#F6D6BE'))                                              # inside, warm
+    for j in range(5):
+        bx_ = 380 + j * 260; line(c, [(bx_, WY0), (bx_, 250)], 3); c.arc(bx_, 270, 22, math.pi, 0); shp(c, '#FFE6A8', 3); glow(c, bx_, 290, 120, (1, .85, .55), .45)
+    for q in range(2):
+        yy = 380 + q * 120; line(c, [(1150, yy), (1560, yy)], 6, '#C99A78')
+        for j in range(6): box(c, 1170 + j * 64, yy - 46, 40, 46, ('#FFFFFF', '#FFC2D6', '#CFE0FF')[(j + q) % 3], 3, 6)
+    box(c, 360, 330, 300, 200, '#3E3A5E', 4, 10); ktext(c, 'MENU', 440, 380, 34, '#FFE6A8')
+    for q in range(3): line(c, [(390, 420 + q * 34), (620, 420 + q * 34)], 3, '#E8E2F2')
+    c.arc(1500, 640, 50, 0, 6.3); shp(c, '#9ED9B5', 3); box(c, 1480, 680, 40, 60, '#C98B6E', 3, 4)   # plant
+    g = k.g; s_ = 1.75; X, HY = 826, 410
+    FR.front(c, X, HY, k.t, k.o, s=s_, legs='sit', hands=((-12, 166), (12, 166)), prop='hot', don=g.get('don', 1), reach=g.get('reach', 0), press=g.get('press', 0))
+    box(c, WX0, 700, WX1 - WX0, 26, '#D9A982', 4, 4); c.rectangle(WX0, 726, WX1 - WX0, 120); c.set_source_rgb(*hx('#C08A64')); c.fill()  # window counter
+    a2 = sm((u - .7) / .05)
+    if a2 > 0:
+        c.push_group(); box(c, 1010, 640, 46, 62, '#FFC2D6', 3, 6); steam(c, 1033, 634, k.t); c.pop_group_to_source(); c.paint_with_alpha(a2)
+        heart(c, 1033, 570 - 10 * math.sin(k.t * 3), 1.0, '#FF7AA8', a2)
+    snow(c, k.t, 70, .5, seed=931, a=.8)
+    c.restore()
+    # glass: reflections, lettering, frame
+    for j in range(4):
+        x = 360 + j * 360 + 40 * math.sin(k.t * .1); c.move_to(x, WY0); c.line_to(x + 120, WY0); c.line_to(x - 60, WY1); c.line_to(x - 180, WY1); c.close_path(); c.set_source_rgba(1, 1, 1, .07); c.fill()
+    c.rectangle(WX0, WY0, WX1 - WX0, WY1 - WY0); c.set_line_width(16); c.set_source_rgb(*hx('#F4F0FA')); c.stroke_preserve(); c.set_line_width(4); c.set_source_rgb(*L); c.stroke()
+    for xx in (560, 1360): line(c, [(xx, WY0), (xx, WY1)], 12, '#F4F0FA'); line(c, [(xx, WY0), (xx, WY1)], 3)
+    text(c, 'CAFE  ·  WINTER', 960, 215, 40, '#FFFFFF', center=True, a=.85)
+    for j in range(14):                                                                       # striped awning
+        c.move_to(260 + j * 100, 60); c.line_to(360 + j * 100, 60); c.line_to(360 + j * 100, 130); c.curve_to(340 + j * 100, 150, 280 + j * 100, 150, 260 + j * 100, 130); c.close_path()
+        shp(c, '#FF9EC4' if j % 2 else '#FFFFFF', 3)
+    # pavement and people walking past in front
+    c.rectangle(0, 900, W, 180); c.set_source_rgb(*mix('#E6E0EE', '#7C78A8', ev)); c.fill(); line(c, [(0, 900), (W, 900)], 4)
+    for j in range(6):
+        dirn = 1 if j % 2 else -1; sp = 70 + 18 * j
+        x = ((k.t * sp + j * 700) % 3000) - 500
+        if dirn < 0: x = W - x
+        npc(c, x, 1290, k.t, LOOKS[j % 6], face=dirn, s=2.1, walk=True)
+    snow(c, k.t, 60, .7, seed=932, a=.9)
+    k.hx = X; k.bub = (130, -150)
+    floaters(c, k.t, X, HY - 80, k.cha * .8, 'heart', 4, 260)
+    return HY, .35 * ev
+
+# ---------------------------------------------------------------- 94 어떡해: on the deck of a Han river cruise at night
+def bridge_lights(c, x, base, t, w=2400):
+    line(c, [(x, base), (x + w, base)], 12, '#3A3F7E'); line(c, [(x, base + 14), (x + w, base + 14)], 4, '#2B2541')
+    for j in range(int(w // 300) + 1):
+        px = x + j * 300; line(c, [(px, base), (px, base + 120)], 10, '#3A3F7E')
+    for j in range(int(w // 40)):
+        px = x + j * 40; col = C(('#FF9EC4', '#FFE6A8', '#9ED0FF', '#B9A4FF')[(j + int(t * 2)) % 4])
+        c.arc(px, base - 4, 5, 0, 6.3); c.set_source_rgb(*col); c.fill()
+        c.move_to(px, base + 18); c.line_to(px, base + 90); c.set_source_rgba(*col, .25); c.set_line_width(3); c.stroke()   # fountain curtain
+
+def s94(c, k):
+    pos = 70 * k.ts if k.ts > 0 else 0.0; bob = 3 * math.sin(k.t * 1.1)
+    vgrad(c, 0, 700, ('#141A4A', '#2E2C6E', '#5A4A8E'))
+    stars(c, k.t, 90, 420, seed=94)
+    c.arc(1550, 160, 46, 0, 6.3); c.set_source_rgb(1, .97, .88); c.fill(); glow(c, 1550, 160, 160, (1, .95, .8), .35)
+    skyline(c, pos, .08, 640, ('#2A2C5C', '#323468'), lit=1.0, seed=941, hmin=140, hmax=340)
+    tower(c, (1500 - pos * .08) % 2600 - 300, 640, 1.2, 1.0)
+    skyline(c, pos, .18, 690, ('#3A3270', '#40387A'), lit=1.0, seed=942, hmin=60, hmax=160, wmin=160, wmax=260)
+    bx = 2600 - (pos * .35) % 4200 - 400; bridge_lights(c, bx, 600, k.t, 2600)
+    vgrad(c, 690, H, ('#1E2A60', '#2A2C66', '#1A1E4A'))                                      # the river
+    r_ = random.Random(94)
+    for j in range(90):
+        x = (r_.uniform(0, 2600) - pos * .15) % 2600 - 300; y = r_.uniform(700, 900); w_ = r_.uniform(20, 70)
+        col = C(('#FFE6A8', '#FF9EC4', '#9ED0FF')[j % 3]); c.rectangle(x + 6 * math.sin(k.t * 2 + j), y, w_, 3); c.set_source_rgba(*col, .45 + .3 * math.sin(k.t * 3 + j)); c.fill()
+    c.save(); c.translate(0, bob)
+    c.rectangle(-20, 880, W + 40, 220); c.set_source_rgb(*hx('#F4ECE4')); c.fill(); line(c, [(-20, 880), (W + 20, 880)], 4)   # deck
+    for j in range(-1, 14): line(c, [(j * 160 - (k.t * 0) % 160, 880), (j * 160 - 60, 1080)], 2, '#D9C9B8')
+    for xx in (120, 1700): line(c, [(xx, 880), (xx, 90)], 10, '#E8E2F2'); line(c, [(xx, 880), (xx, 90)], 3)
+    box(c, -20, 40, W + 40, 60, '#FFFFFF', 4, 0); string_lights(c, -20, W + 20, 100, 50, k.t, n=22)
+    hy = haru_walk(c, 820, 900, k.t, k.o, walk=0.0, g=k.g, s=1.3)
+    for yy in (790, 840): line(c, [(-20, yy), (W + 20, yy)], 8, '#FFFFFF'); line(c, [(-20, yy), (W + 20, yy)], 3)   # railing in front
+    for xx in range(0, W + 60, 120): line(c, [(xx, 790), (xx, 900)], 5, '#FFFFFF'); line(c, [(xx, 790), (xx, 900)], 2)
+    c.restore()
+    hy += bob
+    puff(c, HX + 60, hy + 36, k.t, 4.0, .6)
+    blush(c, hy, 1.3, .3 + .4 * k.cha)
+    floaters(c, k.t, HX, hy - 60, k.cha, 'heart', 5, 220)
+    return hy, .9
+
+# ---------------------------------------------------------------- 95 Swing By: a run along the Han river, the tall tower far away
+def tall_tower(c, x, base, h=600, lit=0.0):
+    c.move_to(x - 46, base); c.curve_to(x - 40, base - h * .5, x - 22, base - h * .85, x - 4, base - h)
+    c.line_to(x + 4, base - h); c.curve_to(x + 22, base - h * .85, x + 40, base - h * .5, x + 46, base); c.close_path(); shp(c, '#8E8CC0', 3)
+    line(c, [(x, base - h + 30), (x, base - 10)], 2, '#B9B4E0')
+    for j in range(16):
+        y = base - 20 - j * (h - 60) / 16
+        if lit: c.rectangle(x - 30 + j * 1.4, y, 60 - j * 2.8, 3); c.set_source_rgba(1, .92, .7, .6 * lit); c.fill()
+    if lit: glow(c, x, base - h, 50, (1, .5, .6), .6 * lit)
+
+def s95(c, k):
+    pos = 380 * travel(k.ts, k.dur, 1.5); u = k.u; dk = sm((u - .3) / .6)
+    vgrad(c, 0, 760, (mix('#FFB59A', '#3A3F86', dk), mix('#FFD1B0', '#8C6FB8', dk), mix('#FFE7C4', '#E8A6B8', dk)))
+    glow(c, 500, 640, 320, (1, .8, .55), .6 * (1 - dk))
+    tall_tower(c, 1450, 700, 560, sm((u - .25) / .2))
+    skyline(c, pos, .04, 700, (mix('#C98AA0', '#2E3270', dk), mix('#D49AAE', '#363A7A', dk)), lit=dk, seed=951, hmin=60, hmax=180)
+    bx = 2600 - (pos * .12) % 4400 - 600
+    line(c, [(bx, 690), (bx + 2200, 690)], 10, mix('#B98AA8', '#2E3270', dk))
+    for j in range(8): line(c, [(bx + j * 300, 690), (bx + j * 300, 730)], 8, mix('#B98AA8', '#2E3270', dk))
+    vgrad(c, 700, 820, (mix('#F2A8A8', '#3A3F86', dk), mix('#E7B0C0', '#2E3270', dk)))         # river
+    for j in range(40):
+        r_ = random.Random(j); x = (r_.uniform(0, 2400) - pos * .2) % 2400 - 200; y = r_.uniform(710, 810)
+        c.rectangle(x, y, r_.uniform(20, 60), 3); c.set_source_rgba(1, .9, .8, .5); c.fill()
+    c.rectangle(0, 820, W, 50); c.set_source_rgb(*mix('#B9E4A9', '#4A6A6E', dk)); c.fill(); line(c, [(0, 820), (W, 820)], 4)
+    c.rectangle(0, 870, W, 210); c.set_source_rgb(*mix('#E8B9A0', '#6E5A7E', dk)); c.fill(); line(c, [(0, 870), (W, 870)], 4)   # running track
+    for j in range(-1, 14):
+        x = j * 160 - pos % 160; line(c, [(x, 975), (x + 80, 975)], 4, '#FFFFFF')
+    for j in range(-1, 4):
+        x0 = j * 700 - pos % 700
+        lamp(c, x0 + 100, 870, dk, 300); tree(c, x0 + 420, 840, .8, mix('#9ED9B5', '#3E5A6E', dk), snow_cap=False)
+    for j in range(3):                                                                         # other runners coming the other way
+        x = W + 300 - ((k.t * 160 + pos + j * 1300) % 2600)
+        npc(c, x, 1040, k.t, LOOKS[(j + 3) % 6], face=-1, s=1.0, walk=True)
+    o = ch.OUTFITS[k.o]; mob.O = o
+    c.save(); c.translate(800, 900); hx_, hy_ = run_pose(c, k.t, o, 'bottle', 1.45); c.restore()
+    hy = 900 + hy_; k.hx = 800 + hx_
+    floaters(c, k.t, k.hx, hy - 50, k.cha, 'heart', 5, 200)
+    return hy, .6 * dk
+
+# ---------------------------------------------------------------- 96 Mood Ring: by bike through the flea market
+def s96(c, k):
+    pos = 260 * travel(k.ts, k.dur, 1.5)
+    vgrad(c, 0, 860, ('#FFD9A8', '#FFE9D2', '#FFF4E6'))
+    glow(c, 1400, 300, 400, (1, .85, .6), .4)
+    skyline(c, pos, .2, 720, ('#F2D2C2', '#EBD3E3'), seed=96, hmin=150, hmax=300)
+    period = 1000
+    for j in range(-1, 4):
+        x0 = j * period - pos % period
+        for q, col in enumerate(('#F7A8B8', '#9ED0C4', '#F5D48A')):
+            sx = x0 + q * 330
+            for s_ in range(5): box(c, sx + s_ * 60, 560, 60, 60, col if s_ % 2 == 0 else '#FFFFFF', 3)
+            line(c, [(sx, 560), (sx, 860)], 6); line(c, [(sx + 300, 560), (sx + 300, 860)], 6)
+            box(c, sx + 10, 730, 280, 40, '#C99A78', 4, 4)
+            for it in range(3):
+                ix = sx + 50 + it * 90; kind = (j + q + it) % 4
+                if kind == 0: c.arc(ix, 708, 22, 0, 6.3); shp(c, '#2B2541', 3); c.arc(ix, 708, 7, 0, 6.3); shp(c, '#FF9EC4', 2)
+                elif kind == 1: box(c, ix - 14, 690, 28, 40, '#FFF4C2', 3, 4); c.move_to(ix - 24, 690); c.line_to(ix + 24, 690); c.line_to(ix + 10, 660); c.line_to(ix - 10, 660); c.close_path(); shp(c, '#F2B9A0', 3)
+                elif kind == 2: c.arc(ix, 712, 20, 0, 6.3); shp(c, '#B9E4C9', 3); line(c, [(ix + 18, 706), (ix + 30, 698)], 4)
+                else: c.arc(ix, 714, 14, 0, 6.3); c.set_line_width(6); c.set_source_rgb(*hx('#F2C94C')); c.stroke()
+        string_lights(c, x0, x0 + 990, 520, 40, k.t, n=14)
+    ground(c, 860, '#F3E2D6', pos)
+    o = ch.OUTFITS[k.o]; mob.O = o
+    c.save(); c.translate(828, 880); mob.bike(c, k.t * (.4 + .6 * move_amount(k.ts, k.dur, 1.5)), o, L); c.restore()
+    hy = 880 - 224
+    pk = sm(k.cha * 1.2) if k.u > .1 else 0
+    col = mix(mix('#7FE3A8', '#B48AF0', .5 + .5 * math.sin(k.t * .7)), '#FF7AA8', pk)
+    rx, ry = 828 + 52, 880 - 144
+    glow(c, rx, ry, 40, col, .8); c.arc(rx, ry, 7, 0, 6.3); c.set_line_width(4); c.set_source_rgb(*col); c.stroke()
+    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 200)
+    return hy, 0.0
+
+# ---------------------------------------------------------------- 97 Not That Cold: sitting straight on the bench, facing us
+def s97(c, k):
+    u = k.u; dk = sm((u - .15) / .6)
+    vgrad(c, 0, 860, (mix('#F6B8A0', '#1E2058', dk), mix('#F9D2C0', '#4A3C8E', dk), mix('#FFE8D6', '#8C7FC8', dk)))
+    stars(c, k.t, 70, 500, a=max(0.0, (dk - .4) * 1.5), seed=97)
+    for j in range(7): tree(c, 80 + j * 300, 760, 1.1 + .1 * (j % 2), mix('#B9E4C9', '#5E7AA0', dk), lights=sm((u - .25) / .1), t=k.t)
+    c.rectangle(0, 760, W, 320); c.set_source_rgb(*mix('#F3EEF7', '#6E6A9E', dk)); c.fill(); line(c, [(0, 760), (W, 760)], 4)
+    lamp(c, 1400, 930, sm((u - .25) / .08), 460)
+    s_ = 1.3; X = 826; seat = 800; HY = seat - 116 * s_
+    for yy in (HY + 40, HY + 100): box(c, 520, yy, 760, 44, '#C98B6E', 4, 8)                  # backrest
+    for xx in (560, 1240): line(c, [(xx, HY + 30), (xx, seat)], 10, '#5B5876')
+    box(c, 500, seat - 14, 800, 26, '#D9A982', 4, 8); box(c, 510, seat + 12, 780, 20, '#C08A64', 3, 4)   # seat + apron
+    for xx in (560, 1240): line(c, [(xx, seat + 32), (xx, 930)], 12, '#5B5876')
+    box(c, 1080, seat - 62, 42, 50, '#FFFFFF', 3, 6); steam(c, 1101, seat - 68, k.t)        # a cup in the empty place
+    g = k.g
+    FR.front(c, X, HY, k.t, k.o, s=s_, legs='sit', hands=((-12, 100), (12, 100)), prop='hot', don=g.get('don', 1), reach=g.get('reach', 0), press=g.get('press', 0))
+    puff(c, X + 14, HY + 34 * s_, k.t)
+    snow(c, k.t, int(140 * sm((u - .35) / .1)), .6, seed=97)
+    k.hx = X; k.bub = (100, -120)
+    floaters(c, k.t, X, HY - 60, k.cha * .7, 'sparkle', 4, 200)
+    return HY, .75 * dk
+
+# ---------------------------------------------------------------- 98 아무거나: a night food alley with a different stall every few steps
+def _food(c, kind, x, y, t):
+    if kind == '떡볶이':
+        c.arc(x, y, 80, 0, math.pi); shp(c, '#B5B5C8', 4); c.rectangle(x - 76, y, 152, 22); c.set_source_rgb(*hx('#E8402E')); c.fill()
+        for j in range(9): rr(c, x - 60 + j * 14, y + 4 + (j % 2) * 6, 22, 9, 4); shp(c, '#FF7A6A', 2)
+        steam(c, x, y - 10, t, 3, 60)
+    elif kind == '붕어빵':
+        for j in range(5):
+            fx = x - 90 + j * 45
+            c.save(); c.translate(fx, y + 10); c.scale(1, .6); c.arc(0, 0, 20, 0, 6.3); c.restore(); shp(c, '#E9A23B', 3)
+            c.move_to(fx + 16, y + 10); c.line_to(fx + 30, y); c.line_to(fx + 30, y + 20); c.close_path(); shp(c, '#E9A23B', 3)
+            c.arc(fx - 10, y + 6, 2.5, 0, 6.3); c.set_source_rgb(*L); c.fill()
+    elif kind == '어묵':
+        box(c, x - 90, y - 10, 180, 40, '#B5B5C8', 4, 4)
+        for j in range(7): line(c, [(x - 70 + j * 24, y - 70), (x - 70 + j * 24, y)], 3, '#C89B6D'); rr(c, x - 80 + j * 24, y - 62, 20, 44, 6); shp(c, '#F2C68A', 2.5)
+        steam(c, x, y - 70, t, 3, 50)
+    elif kind == '호떡':
+        box(c, x - 100, y + 6, 200, 18, '#3E3A5E', 3, 4)
+        for j in range(3): c.save(); c.translate(x - 60 + j * 60, y + 2); c.scale(1, .45); c.arc(0, 0, 26, 0, 6.3); c.restore(); shp(c, '#D9984A', 3)
+        steam(c, x, y - 4, t, 2, 40)
+    elif kind == '닭꼬치':
+        for j in range(5):
+            sx_ = x - 80 + j * 40; line(c, [(sx_, y + 20), (sx_ + 10, y - 70)], 3, '#C89B6D')
+            for q in range(3): rr(c, sx_ - 9 + q * 3, y - 10 - q * 20, 22, 18, 6); shp(c, '#C8572E', 2.5)
+        glow(c, x, y + 20, 90, (1, .5, .2), .4)
+    elif kind == '군고구마':
+        rr(c, x - 60, y - 70, 120, 100, 20); shp(c, '#5B5876', 4); line(c, [(x + 30, y - 70), (x + 30, y - 150)], 10, '#5B5876')
+        for j in range(3): c.save(); c.translate(x - 30 + j * 30, y + 46); c.rotate(.3 * j); c.scale(1, .5); c.arc(0, 0, 18, 0, 6.3); c.restore(); shp(c, '#9B4A6E', 3)
+        puff(c, x + 30, y - 160, t, 2.0, .7)
+    elif kind == '탕후루':
+        for j in range(6):
+            sx_ = x - 75 + j * 30; line(c, [(sx_, y + 20), (sx_, y - 80)], 3, '#C89B6D')
+            for q in range(3): c.arc(sx_, y - 10 - q * 22, 10, 0, 6.3); shp(c, ('#FF4A6A', '#9BD84A', '#B07AFF')[(j + q) % 3], 2.5)
+            c.arc(sx_ - 3, y - 14, 3, 0, 6.3); c.set_source_rgba(1, 1, 1, .7); c.fill()
+    elif kind == '김밥':
+        for j in range(6):
+            cx2 = x - 80 + j * 32; c.arc(cx2, y + 6, 14, 0, 6.3); shp(c, '#2B3A2E', 3); c.arc(cx2, y + 6, 9, 0, 6.3); c.set_source_rgb(1, 1, 1); c.fill()
+            for q, cc in enumerate(('#F2C94C', '#FF7A45', '#7FBF5F')): c.arc(cx2 - 4 + q * 4, y + 6, 2.5, 0, 6.3); c.set_source_rgb(*hx(cc)); c.fill()
+
+STALLS = [('떡볶이', '#F0554A'), ('붕어빵', '#F5A85B'), ('어묵', '#5FA8D8'), ('호떡', '#B07AD8'),
+          ('닭꼬치', '#E8762E'), ('군고구마', '#8C6A5A'), ('탕후루', '#FF7AA8'), ('김밥', '#5FB878')]
+def s98(c, k):
+    pos = 120 * travel(k.ts, k.dur); mv = move_amount(k.ts, k.dur)
+    vgrad(c, 0, 860, ('#2A2A62', '#5A3F7E', '#C27A8A'))
+    skyline(c, pos, .15, 560, ('#3E3A78', '#4A3F80'), lit=1.0, seed=98, hmin=160, hmax=300)
+    sw = 460; period = sw * len(STALLS)
+    for j in range(-1, 6):                       # shop fronts behind the stalls, all different
+        x0 = j * 700 - (pos * .5) % 700
+        building(c, x0, 600, 680, 220, ('#4A3F6E', '#54407A', '#463A6A')[j % 3], lit=1.0, seed=j + 980)
+        nm = ('분식', '포차', '카페', '치킨', '빵집')[(j + int((pos * .5) // 700)) % 5]
+        box(c, x0 + 220, 400, 240, 70, '#2B2541', 3, 10); ktext(c, nm, x0 + 340, 450, 40, ('#FFD36E', '#FF9EC4', '#9ED0FF', '#FFB07A', '#B9E4A9')[(j + int((pos * .5) // 700)) % 5], center=True)
+    first = int((pos - 300) // sw) - 1
+    for idx in range(first, first + 7):
+        sx = idx * sw - pos + 200; kind, col = STALLS[idx % len(STALLS)]
+        if sx < -sw or sx > W + 60: continue
+        line(c, [(sx + 20, 860), (sx + 20, 540)], 6); line(c, [(sx + sw - 40, 860), (sx + sw - 40, 540)], 6)
+        c.move_to(sx, 560); c.line_to(sx + sw - 20, 560); c.line_to(sx + sw - 40, 500); c.line_to(sx + 20, 500); c.close_path(); shp(c, col, 4)   # awning
+        for s_ in range(6): c.rectangle(sx + 10 + s_ * 72, 560, 36, 24); c.set_source_rgb(*mix(col, '#FFFFFF', .7)); c.fill()
+        box(c, sx + 110, 450, 220, 58, '#FFF6E0', 4, 12); ktext(c, kind, sx + 220, 492, 34, col, center=True)
+        glow(c, sx + 220, 640, 200, (1, .82, .55), .35)
+        box(c, sx + 30, 720, sw - 80, 140, '#E8D2B8', 4, 6)
+        _food(c, kind, sx + 210, 700, k.t)
+        npc(c, sx + sw - 110, 860, k.t, LOOKS[idx % 6], face=-1, s=.8)
+        for q in range(4):
+            lx = sx + 60 + q * 110; glow(c, lx, 480 - 40, 50, (1, .6, .5), .45); c.arc(lx, 440, 18, 0, 6.3); shp(c, '#FF8A7A', 3)
+    ground(c, 860, '#4A3F6E', pos, dcol='#8C7FB0')
+    hy = haru_walk(c, 820, 880, k.t, k.o, walk=mv, phase=2 * math.pi * .85 * pos / 120, g=k.g)
+    floaters(c, k.t, HX, hy - 50, k.cha, 'heart', 5, 220)
+    return hy, .8
+
 # ================================================================ outfits (gender-free) and the diary
 outfit('d81', top='#FBF6EC', bottom='#B9C4DA', phones='#FFB3CF', hat='beanie', hat_color='#FFC9DA', coat=True)
 outfit('d82', top='#FFF1DC', bottom='#7C9CC8', phones='#FFFFFF', knit=True, prop='phone')
@@ -861,7 +1225,7 @@ outfit('d91', top='#9FE3D0', bottom='#7A5A48', phones='#7FE3C8', hat='beanie', h
 outfit('d92', top='#7FA6D8', bottom='#6E92C8', phones='#C9B6FF', shoe='#FFFFFF', detail='collar')
 outfit('d93', top='#D9C2A8', bottom='#5B5876', phones='#9B6B4E', knit=True, detail='buttons')
 outfit('d94', top='#3E4A7A', bottom='#B9B4C8', phones='#8FD0FF', scarf='#F4F0FA')
-outfit('d95', top='#FFC9B0', bottom='#FFC9B0', phones='#FF8A7A', prop='cocoa')
+outfit('d95', top='#B9A4FF', bottom='#2E2B3A', phones='#FF8A7A', shoe='#FFFFFF', detail='reflect')
 outfit('d96', top='#C99A6E', bottom='#3E3A5E', phones='#E0B23C')
 outfit('d97', top='#C9A27A', bottom='#4A4F66', phones='#E8D8C0', coat=True, scarf='#FFFFFF', prop='hot', sleeve='#D9B48A')
 outfit('d98', top='#7FBF8F', bottom='#3E4A6B', phones='#5FBF7A', prop='tteok')
@@ -871,12 +1235,12 @@ outfit('d100', **dict(ch.OUTFITS['signature'], prop='none'))
 DAYS = [  # scene, outfit, place (Korean), place (English)
     (s81, 'd81', '눈 오는 횡단보도', 'SNOWY CROSSWALK'), (s82, 'd82', '쇼핑몰 유리 엘리베이터', 'GLASS ELEVATOR'),
     (s83, 'd83', '급행열차, 한강 철교', 'EXPRESS TRAIN'), (s84, 'd84', '옥상, 그리고 케이블카', 'ROOFTOP & CABLE CAR'),
-    (s85, 'd85', '꽃 들고 가는 밤', 'RUNNING LATE'), (s86, 'd86', '새벽 택시, 다리 위', 'DAWN TAXI'),
+    (s85, 'd85', '꽃 들고 뛰는 밤', 'RUNNING LATE'), (s86, 'd86', '새벽 택시, 다리 위', 'DAWN TAXI'),
     (s87, 'd87', '토요일 아침 빵집', 'SATURDAY BAKERY'), (s88, 'd88', '네컷 포토부스', 'PHOTO BOOTH'),
     (s89, 'd89', '해 뜨기 전, 아침 버스', 'MORNING BUS'), (s90, 'd90', '밤의 거리', 'NEON STREET'),
     (s91, 'd91', '놀이공원 관람차', 'AMUSEMENT PARK'), (s92, 'd92', '킥보드로 달려가는 골목', 'CAFE ALLEY'),
-    (s93, 'd93', '도서관 창가 자리', 'LIBRARY WINDOW'), (s94, 'd94', '학교 앞 분식집', 'SNACK BAR'),
-    (s95, 'd95', '노란 대문 집', 'THE YELLOW GATE'), (s96, 'd96', '빈티지 벼룩시장', 'FLEA MARKET'),
+    (s93, 'd93', '카페 창가 자리', 'CAFE WINDOW'), (s94, 'd94', '한강 유람선', 'RIVER CRUISE'),
+    (s95, 'd95', '한강 러닝', 'RIVERSIDE RUN'), (s96, 'd96', '자전거로 벼룩시장', 'FLEA MARKET RIDE'),
     (s97, 'd97', '공원 벤치', 'PARK BENCH'), (s98, 'd98', '시장 먹자골목', 'NIGHT MARKET'),
     (s99, 'd99', '새 집으로 이사', 'MOVING DAY'), (s100, 'd100', '공항 입국장', 'ARRIVALS'),
 ]
@@ -983,8 +1347,9 @@ class DRide:
         c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
         HAND[0] = None
         hy, night = fn(c, k)
+        hxh = getattr(k, 'hx', HX); bdx, bdy = getattr(k, 'bub', (60, -100)); self.tag_dx = hxh - HX
         if ba > .02:      # play bubble above the head
-            c.save(); c.translate(HX + 60, hy - 100); c.scale(.6 + .4 * ba, .6 + .4 * ba); c.push_group(); rr(c, -44, -32, 88, 64, 18); shp(c, '#FFFFFF')
+            c.save(); c.translate(hxh + bdx, hy + bdy); c.scale(.6 + .4 * ba, .6 + .4 * ba); c.push_group(); rr(c, -44, -32, 88, 64, 18); shp(c, '#FFFFFF')
             c.move_to(-12, -16); c.line_to(18, 0); c.line_to(-12, 16); c.close_path(); c.set_source_rgb(*hx('#FF2D87')); c.fill()
             c.pop_group_to_source(); c.paint_with_alpha(ba); c.restore()
         # film look: soft pink vignette + grain
