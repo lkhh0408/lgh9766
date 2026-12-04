@@ -7,7 +7,7 @@ def lerp(a, b, u): return tuple(x + (y - x) * u for x, y in zip(a, b))
 
 # fixed identity
 SKIN, HAIR = (1, 0.93, 0.86), hexc('#5A3B2E')
-BROW = hexc('#4A2E22')
+BROW = hexc('#613B28')
 
 OUTFITS = {
     'morning': dict(top='#FFC53D', bottom='#3D5BFF', phones='#7B3BFF', prop='coffee'),
@@ -226,7 +226,7 @@ def draw_head(ctx, hx, hy, t, o, L=hexc('#2B2541'), don=1.0):
     gx, gy2 = hx + 24, hy + 4
     ctx.set_line_width(4); ctx.move_to(gx - 14, gy2 - 2); ctx.line_to(hx - 16, gy2 - 4); ctx.stroke()
     ctx.arc(gx, gy2, 14, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, .45); ctx.fill_preserve(); ctx.set_source_rgb(*L); ctx.stroke()
-    ctx.set_line_width(4.2); ctx.set_source_rgb(*BROW); ctx.move_to(gx - 6, gy2 - 17); ctx.curve_to(gx - 2, gy2 - 21, gx + 4, gy2 - 21, gx + 8, gy2 - 18); ctx.stroke(); ctx.set_source_rgb(*L)   # eyebrow
+    ctx.set_line_width(5); ctx.set_source_rgb(*BROW); ctx.move_to(gx + 7, gy2 - 18); ctx.curve_to(gx + 3, gy2 - 23, gx - 3, gy2 - 23, gx - 8, gy2 - 19); ctx.stroke(); ctx.set_source_rgb(*L)   # eyebrow
     if (t % 4.0) < 0.12: ctx.move_to(gx - 2, gy2 + 1); ctx.line_to(gx + 6, gy2 + 1); ctx.stroke()
     else: ctx.arc(gx + 2, gy2 + 1, 3.6, 0, 2 * math.pi); ctx.fill()
     ctx.set_source_rgba(1, .45, .55, .45); ctx.arc(gx + 4, gy2 + 22, 7, 0, 2 * math.pi); ctx.fill()
