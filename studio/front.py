@@ -42,6 +42,10 @@ def head(c, x, hy, t, o, don=1.0, tilt=0.0, blink=True):
         if blink and (t % 4.0) < 0.12: c.move_to(gx - 4, hy + 7); c.line_to(gx + 4, hy + 7); c.set_line_width(3); c.stroke()
         else: c.arc(gx, hy + 7, 3.4, 0, 2 * math.pi); c.fill()
         c.set_source_rgba(1, .45, .55, .45); c.arc(x + s * 25, hy + 25, 6.5, 0, 2 * math.pi); c.fill(); c.set_source_rgb(*L)
+    c.set_line_width(4.2); c.set_source_rgb(*ch.BROW)                # eyebrows
+    for s_ in (-1, 1):
+        bx = x + s_ * 17; c.move_to(bx - 6, hy - 12 + (1 if s_ < 0 else 0)); c.curve_to(bx - 2, hy - 16, bx + 2, hy - 16, bx + 6, hy - 12); c.stroke()
+    c.set_source_rgb(*L)
     c.set_line_width(3); c.move_to(x - 4, hy + 5); c.line_to(x + 4, hy + 5); c.stroke()
     c.move_to(x - 30, hy + 4); c.line_to(x - R + 2, hy + 2); c.move_to(x + 30, hy + 4); c.line_to(x + R - 2, hy + 2); c.stroke()
     c.arc(x, hy + 22, 7, math.radians(25), math.radians(155)); c.stroke()
