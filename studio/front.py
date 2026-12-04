@@ -20,18 +20,19 @@ def _cup_pos(x, hy, side, don):
 def head(c, x, hy, t, o, don=1.0, tilt=0.0, blink=True):
     R = 42; phones = hx_(o['phones'])
     c.save(); c.translate(x, hy); c.rotate(tilt); c.translate(-x, -hy)
-    # bob: hair behind the face, down to the jaw on both sides
+    # short cut (same hair as the side view): covers the top and the back, sides cut short above the headphones
     c.set_line_width(4)
-    c.move_to(x - R - 8, hy + 30); c.curve_to(x - R - 12, hy - 20, x - R + 2, hy - R - 10, x, hy - R - 10)
-    c.curve_to(x + R - 2, hy - R - 10, x + R + 12, hy - 20, x + R + 8, hy + 30)
-    c.curve_to(x + R, hy + 36, x + R - 10, hy + 34, x + R - 12, hy + 28); c.line_to(x - R + 12, hy + 28)
-    c.curve_to(x - R + 10, hy + 34, x - R, hy + 36, x - R - 8, hy + 30); c.close_path(); _sh(c, HAIR)
+    c.move_to(x - R - 2, hy + 2); c.curve_to(x - R - 6, hy - 26, x - R + 4, hy - R - 8, x, hy - R - 8)
+    c.curve_to(x + R - 4, hy - R - 8, x + R + 6, hy - 26, x + R + 2, hy + 2)
+    c.curve_to(x + R - 4, hy + 6, x + R - 8, hy + 2, x + R - 10, hy - 4); c.line_to(x - R + 10, hy - 4)
+    c.curve_to(x - R + 8, hy + 2, x - R + 4, hy + 6, x - R - 2, hy + 2); c.close_path(); _sh(c, HAIR)
     # face
     c.save(); c.translate(x, hy + 2); c.scale(1, 1.02); c.arc(0, 0, R - 4, 0, 2 * math.pi); c.restore(); _sh(c, SKIN)
     # bangs
     c.save(); c.translate(x, hy + 2); c.scale(1, 1.02); c.arc(0, 0, R - 4, 0, 2 * math.pi); c.restore(); c.clip()
-    c.move_to(x - R - 4, hy - R); c.line_to(x + R + 4, hy - R); c.line_to(x + R + 4, hy - 6)
-    c.curve_to(x + 26, hy - 14, x + 14, hy - 8, x + 4, hy - 16); c.curve_to(x - 8, hy - 8, x - 24, hy - 12, x - R - 4, hy - 4); c.close_path()
+    c.move_to(x - R - 4, hy - R); c.line_to(x + R + 4, hy - R); c.line_to(x + R + 4, hy - 12)
+    c.curve_to(x + 30, hy - 20, x + 20, hy - 16, x + 12, hy - 22); c.curve_to(x + 2, hy - 15, x - 10, hy - 18, x - 16, hy - 23)
+    c.curve_to(x - 24, hy - 15, x - 34, hy - 16, x - R - 4, hy - 10); c.close_path()
     c.set_source_rgb(*HAIR); c.fill(); c.reset_clip()
     c.save(); c.translate(x, hy + 2); c.scale(1, 1.02); c.arc(0, 0, R - 4, 0, 2 * math.pi); c.restore(); c.set_line_width(4); c.set_source_rgb(*L); c.stroke()
     # round glasses + eyes
